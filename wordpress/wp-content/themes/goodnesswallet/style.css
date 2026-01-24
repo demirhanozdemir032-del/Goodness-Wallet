@@ -1,0 +1,40 @@
+/*
+Theme Name: GoodnessWallet
+Theme URI: https://goodnesswallet.com
+Author: Antigravity
+Description: Custom high-end charity & luxe fashion theme.
+Version: 1.0
+*/
+
+/* 
+ * CRITICAL: Full-width layout enforcement
+ */
+html,
+body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #ffffff !important;
+}
+
+body {
+    color: #1e293b;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+/* WordPress Admin Bar Fix */
+body.admin-bar {
+    padding-top: 0 !important;
+}
+
+/* Remove any WordPress block editor width constraints */
+.wp-site-blocks,
+.entry-content,
+.site-content,
+.site-main,
+main {
+    width: 100% !important;
+    max-width: 100% !important;
+}

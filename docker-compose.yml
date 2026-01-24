@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  cntr-db:
+    image: mariadb:latest
+    container_name: cntr-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - db_data:/var/lib/mysql
+
+  cntr-wordpress:
+    image: wordpress:latest
+    container_name: cntr-wordpress
+    restart: unless-stopped
+    depends_on:
+      - cntr-db
+    ports:
+      - "8000:80"
+    environment:
+      WORDPRESS_DB_HOST: cntr-db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - ./wordpress:/var/www/html
+
+volumes:
+  db_data:

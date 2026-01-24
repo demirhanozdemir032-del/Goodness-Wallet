@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoodnessWallet - Homepage Sections</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gw': {
+                            'sky': '#0EA5E9',
+                            'sky-light': '#38BDF8',
+                            'sky-dark': '#0284C7',
+                            'ocean': '#0369A1',
+                            'teal': '#14B8A6',
+                            'teal-light': '#5EEAD4',
+                            'sage': '#10B981',
+                            'cloud': '#F0F9FF',
+                            'mist': '#E0F2FE',
+                            'frost': '#F8FAFC',
+                            'slate': '#475569',
+                            'slate-light': '#64748B',
+                            'slate-dark': '#334155',
+                            'gold': '#F59E0B',
+                            'gold-light': '#FCD34D',
+                            'gold-dark': '#D97706',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Outfit', 'sans-serif'],
+                        'body': ['DM Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 15px -3px rgba(14, 165, 233, 0.08), 0 4px 6px -4px rgba(14, 165, 233, 0.04)',
+                        'soft-lg': '0 10px 40px -10px rgba(14, 165, 233, 0.15)',
+                        'card': '0 4px 20px -5px rgba(14, 165, 233, 0.1)',
+                        'card-hover': '0 20px 40px -15px rgba(14, 165, 233, 0.2)',
+                        'gold': '0 4px 15px -3px rgba(245, 158, 11, 0.3)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
+                        'count-up': 'count-up 2s ease-out forwards',
+                        'slide-up': 'slide-up 0.6s ease-out forwards',
+                        'fade-in': 'fade-in 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'pulse-soft': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' },
+                        },
+                        'slide-up': {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'fade-in': {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #475569;
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Process Step Card */
+        .process-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 1px solid rgba(14, 165, 233, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .process-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.15);
+            border-color: rgba(14, 165, 233, 0.2);
+        }
+
+        .process-card:hover .step-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Step connector line */
+        .step-connector {
+            background: linear-gradient(90deg, #0EA5E9, #14B8A6);
+            height: 2px;
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: calc(100% - 2rem);
+            transform: translateY(-50%);
+            opacity: 0.3;
+        }
+
+        .step-connector::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: #14B8A6;
+            border-radius: 50%;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(14, 165, 233, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.18);
+            border-color: rgba(14, 165, 233, 0.15);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-card:hover .add-to-cart {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* GNC Badge */
+        .gnc-badge {
+            background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%);
+            box-shadow: 0 4px 15px -3px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Impact Stats */
+        .impact-stat {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(14, 165, 233, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .impact-stat:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(14, 165, 233, 0.15);
+        }
+
+        /* Impact section gradient */
+        .impact-gradient {
+            background:
+                radial-gradient(ellipse 100% 80% at 20% 100%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 80% 60% at 80% 20%, rgba(20, 184, 166, 0.06) 0%, transparent 50%),
+                linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 100%);
+        }
+
+        /* Academy section image mask */
+        .academy-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .academy-image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Section title underline */
+        .section-title-line {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title-line::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #0EA5E9, #14B8A6);
+            border-radius: 2px;
+        }
+
+        /* Decorative dots pattern */
+        .dots-pattern {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.15) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================
+         SECTION 1: HOW IT WORKS - The Goodness Cycle
+         ======================================== -->
+    <section class="py-20 lg:py-28 bg-white relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-gw-sky/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-gw-teal/5 rounded-full translate-x-1/3 translate-y-1/3">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Section Header -->
+            <div class="text-center mb-16 lg:mb-20">
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-gw-cloud rounded-full text-sm font-medium text-gw-sky mb-4">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Simple & Transparent
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gw-slate-dark mb-4">
+                    <span class="section-title-line">The Goodness Cycle</span>
+                </h2>
+                <p class="text-lg text-gw-slate-light max-w-2xl mx-auto mt-8">
+                    Three simple steps to transform your shopping into meaningful impact. Every purchase starts a ripple
+                    of positive change.
+                </p>
+            </div>
+
+            <!-- Process Steps -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-6 relative">
+
+                <!-- Step 1: Shop Unique Items -->
+                <div class="relative group">
+                    <div class="process-card rounded-3xl p-8 lg:p-10 text-center h-full">
+                        <!-- Step Number -->
+                        <div
+                            class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-gradient-to-br from-gw-sky to-gw-sky-dark rounded-full flex items-center justify-center text-white font-display font-bold text-sm shadow-soft">
+                            1
+                        </div>
+
+                        <!-- Icon -->
+                        <div
+                            class="step-icon w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-gw-cloud to-gw-mist rounded-2xl flex items-center justify-center transition-transform duration-300">
+                            <svg class="w-10 h-10 text-gw-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M12 15l-2 2 2 2 2-2-2-2z" />
+                            </svg>
+                        </div>
+
+                        <!-- Content -->
+                        <h3 class="font-display text-xl font-semibold text-gw-slate-dark mb-3">
+                            Shop Unique Items
+                        </h3>
+                        <p class="text-gw-slate-light leading-relaxed">
+                            Discover curated vintage treasures, luxury pieces, and unique finds. Each item has a story
+                            and a purpose.
+                        </p>
+
+                        <!-- Decorative tags -->
+                        <div class="flex flex-wrap justify-center gap-2 mt-6">
+                            <span class="px-3 py-1 bg-gw-cloud text-gw-slate text-xs rounded-full">Vintage</span>
+                            <span class="px-3 py-1 bg-gw-cloud text-gw-slate text-xs rounded-full">Luxury</span>
+                            <span class="px-3 py-1 bg-gw-cloud text-gw-slate text-xs rounded-full">Unique</span>
+                        </div>
+                    </div>
+
+                    <!-- Connector (hidden on mobile) -->
+                    <div class="hidden md:block step-connector"></div>
+                </div>
+
+                <!-- Step 2: Earn GoodnessCoins -->
+                <div class="relative group">
+                    <div class="process-card rounded-3xl p-8 lg:p-10 text-center h-full">
+                        <!-- Step Number -->
+                        <div
+                            class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-gradient-to-br from-gw-teal to-gw-sage rounded-full flex items-center justify-center text-white font-display font-bold text-sm shadow-soft">
+                            2
+                        </div>
+
+                        <!-- Icon -->
+                        <div
+                            class="step-icon w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-gw-gold-light/20 to-gw-gold/20 rounded-2xl flex items-center justify-center transition-transform duration-300">
+                            <svg class="w-10 h-10 text-gw-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+
+                        <!-- Content -->
+                        <h3 class="font-display text-xl font-semibold text-gw-slate-dark mb-3">
+                            Earn GoodnessCoins
+                        </h3>
+                        <p class="text-gw-slate-light leading-relaxed">
+                            Get rewarded with GNC tokens for every purchase. Watch your goodness balance grow with each
+                            transaction.
+                        </p>
+
+                        <!-- Coin animation preview -->
+                        <div class="flex items-center justify-center gap-1 mt-6">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-br from-gw-gold-light to-gw-gold rounded-full flex items-center justify-center text-white font-display font-bold text-xs shadow-gold animate-pulse-soft">
+                                G</div>
+                            <div class="w-8 h-8 bg-gradient-to-br from-gw-gold-light to-gw-gold rounded-full flex items-center justify-center text-white font-display font-bold text-xs shadow-gold animate-pulse-soft"
+                                style="animation-delay: 0.2s;">N</div>
+                            <div class="w-8 h-8 bg-gradient-to-br from-gw-gold-light to-gw-gold rounded-full flex items-center justify-center text-white font-display font-bold text-xs shadow-gold animate-pulse-soft"
+                                style="animation-delay: 0.4s;">C</div>
+                        </div>
+                    </div>
+
+                    <!-- Connector (hidden on mobile) -->
+                    <div class="hidden md:block step-connector"></div>
+                </div>
+
+                <!-- Step 3: Empower Education -->
+                <div class="relative group">
+                    <div class="process-card rounded-3xl p-8 lg:p-10 text-center h-full">
+                        <!-- Step Number -->
+                        <div
+                            class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-gradient-to-br from-gw-sage to-gw-teal rounded-full flex items-center justify-center text-white font-display font-bold text-sm shadow-soft">
+                            3
+                        </div>
+
+                        <!-- Icon -->
+                        <div
+                            class="step-icon w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-gw-teal-light/20 to-gw-sage/20 rounded-2xl flex items-center justify-center transition-transform duration-300">
+                            <svg class="w-10 h-10 text-gw-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+
+                        <!-- Content -->
+                        <h3 class="font-display text-xl font-semibold text-gw-slate-dark mb-3">
+                            Empower Education
+                        </h3>
+                        <p class="text-gw-slate-light leading-relaxed">
+                            Spend your coins to send education sets to students in need. See the direct impact of your
+                            generosity.
+                        </p>
+
+                        <!-- Impact indicator -->
+                        <div class="flex items-center justify-center gap-2 mt-6 px-4 py-2 bg-gw-sage/10 rounded-full">
+                            <svg class="w-4 h-4 text-gw-sage" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span class="text-sm font-medium text-gw-sage">100% Traceable Impact</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom CTA -->
+            <div class="text-center mt-14">
+                <a href="#"
+                    class="inline-flex items-center gap-2 text-gw-sky font-medium hover:text-gw-sky-dark transition-colors group">
+                    <span>Learn more about how it works</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 2: FEATURED COLLECTIONS - Treasures for Good
+         ======================================== -->
+    <section class="py-20 lg:py-28 bg-gw-frost relative overflow-hidden">
+        <!-- Decorative dots pattern -->
+        <div class="absolute inset-0 dots-pattern opacity-50"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Section Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 lg:mb-16">
+                <div>
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full text-sm font-medium text-gw-sky mb-4 shadow-soft">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                        Featured Collection
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gw-slate-dark">
+                        Treasures for Good
+                    </h2>
+                    <p class="text-lg text-gw-slate-light mt-4 max-w-xl">
+                        Each purchase plants seeds of knowledge. Explore our curated selection of unique items.
+                    </p>
+                </div>
+                <a href="#"
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-white rounded-xl text-gw-slate font-medium shadow-soft hover:shadow-card transition-all group">
+                    <span>View All Products</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+
+                <!-- Product Card 1 -->
+                <div class="product-card rounded-3xl overflow-hidden group">
+                    <!-- Image Container -->
+                    <div class="relative aspect-square bg-gradient-to-br from-gw-cloud to-gw-mist overflow-hidden">
+                        <!-- GNC Badge -->
+                        <div class="absolute top-4 right-4 z-10">
+                            <div class="gnc-badge px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                                </svg>
+                                <span class="text-white font-display font-bold text-sm">+15 GNC</span>
+                            </div>
+                        </div>
+
+                        <!-- Placeholder Image -->
+                        <div
+                            class="product-image w-full h-full flex items-center justify-center transition-transform duration-500">
+                            <svg class="w-24 h-24 text-gw-sky/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+
+                        <!-- Quick Add Button -->
+                        <div
+                            class="add-to-cart absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button
+                                class="w-full py-3 bg-white/95 backdrop-blur-sm rounded-xl text-gw-slate-dark font-medium hover:bg-white transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="p-5">
+                        <span class="text-xs font-medium text-gw-teal uppercase tracking-wide">Vintage</span>
+                        <h3 class="font-display text-lg font-semibold text-gw-slate-dark mt-1 mb-2 line-clamp-1">
+                            Antique Brass Compass
+                        </h3>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-xl font-bold text-gw-slate-dark">₺2,450</span>
+                            <span class="text-sm text-gw-slate-light">~0.7 GNC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card rounded-3xl overflow-hidden group">
+                    <div class="relative aspect-square bg-gradient-to-br from-gw-cloud to-gw-mist overflow-hidden">
+                        <div class="absolute top-4 right-4 z-10">
+                            <div class="gnc-badge px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                                </svg>
+                                <span class="text-white font-display font-bold text-sm">+42 GNC</span>
+                            </div>
+                        </div>
+                        <div
+                            class="product-image w-full h-full flex items-center justify-center transition-transform duration-500">
+                            <svg class="w-24 h-24 text-gw-sky/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div
+                            class="add-to-cart absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button
+                                class="w-full py-3 bg-white/95 backdrop-blur-sm rounded-xl text-gw-slate-dark font-medium hover:bg-white transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-medium text-gw-sky uppercase tracking-wide">Luxury</span>
+                        <h3 class="font-display text-lg font-semibold text-gw-slate-dark mt-1 mb-2 line-clamp-1">
+                            Silk Hermes Scarf
+                        </h3>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-xl font-bold text-gw-slate-dark">₺8,900</span>
+                            <span class="text-sm text-gw-slate-light">~2.5 GNC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card rounded-3xl overflow-hidden group">
+                    <div class="relative aspect-square bg-gradient-to-br from-gw-cloud to-gw-mist overflow-hidden">
+                        <div class="absolute top-4 right-4 z-10">
+                            <div class="gnc-badge px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                                </svg>
+                                <span class="text-white font-display font-bold text-sm">+28 GNC</span>
+                            </div>
+                        </div>
+                        <div
+                            class="product-image w-full h-full flex items-center justify-center transition-transform duration-500">
+                            <svg class="w-24 h-24 text-gw-sky/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div
+                            class="add-to-cart absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button
+                                class="w-full py-3 bg-white/95 backdrop-blur-sm rounded-xl text-gw-slate-dark font-medium hover:bg-white transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-medium text-gw-sage uppercase tracking-wide">Handmade</span>
+                        <h3 class="font-display text-lg font-semibold text-gw-slate-dark mt-1 mb-2 line-clamp-1">
+                            Ceramic Art Vase
+                        </h3>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-xl font-bold text-gw-slate-dark">₺4,200</span>
+                            <span class="text-sm text-gw-slate-light">~1.2 GNC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card rounded-3xl overflow-hidden group">
+                    <div class="relative aspect-square bg-gradient-to-br from-gw-cloud to-gw-mist overflow-hidden">
+                        <!-- Best Seller Badge -->
+                        <div class="absolute top-4 left-4 z-10">
+                            <span class="px-3 py-1 bg-gw-slate-dark text-white text-xs font-medium rounded-full">Best
+                                Seller</span>
+                        </div>
+                        <div class="absolute top-4 right-4 z-10">
+                            <div class="gnc-badge px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                                </svg>
+                                <span class="text-white font-display font-bold text-sm">+35 GNC</span>
+                            </div>
+                        </div>
+                        <div
+                            class="product-image w-full h-full flex items-center justify-center transition-transform duration-500">
+                            <svg class="w-24 h-24 text-gw-sky/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div
+                            class="add-to-cart absolute bottom-4 left-4 right-4 opacity-0 transform translate-y-4 transition-all duration-300">
+                            <button
+                                class="w-full py-3 bg-white/95 backdrop-blur-sm rounded-xl text-gw-slate-dark font-medium hover:bg-white transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-medium text-gw-teal uppercase tracking-wide">Collectible</span>
+                        <h3 class="font-display text-lg font-semibold text-gw-slate-dark mt-1 mb-2 line-clamp-1">
+                            First Edition Book Set
+                        </h3>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-xl font-bold text-gw-slate-dark">₺5,750</span>
+                            <span class="text-sm text-gw-slate-light">~1.6 GNC</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 3: LIVE IMPACT BOARD - Stats Section
+         ======================================== -->
+    <section class="py-20 lg:py-28 impact-gradient relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-10 left-10 w-20 h-20 border-2 border-gw-sky/10 rounded-full"></div>
+        <div class="absolute bottom-20 right-20 w-32 h-32 border-2 border-gw-teal/10 rounded-full"></div>
+        <div class="absolute top-1/2 left-1/4 w-4 h-4 bg-gw-sky/20 rounded-full animate-pulse-soft"></div>
+        <div class="absolute top-1/3 right-1/3 w-3 h-3 bg-gw-teal/20 rounded-full animate-pulse-soft"
+            style="animation-delay: 1s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Section Header -->
+            <div class="text-center mb-14 lg:mb-20">
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full text-sm font-medium text-gw-teal mb-4 shadow-soft">
+                    <span class="flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-gw-teal opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-gw-teal"></span>
+                    </span>
+                    Live Updates
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gw-slate-dark mb-4">
+                    Live Impact Board
+                </h2>
+                <p class="text-lg text-gw-slate-light max-w-2xl mx-auto">
+                    Real-time transparency. Every number represents a real story, a real student, a real change.
+                </p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Stat 1: Education Sets Delivered -->
+                <div class="impact-stat rounded-3xl p-8 lg:p-10 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-gw-sky/20 to-gw-sky/5 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <div class="font-display text-5xl lg:text-6xl font-bold text-gw-slate-dark mb-2">
+                        <span class="counter" data-target="12847">12,847</span>
+                    </div>
+                    <p class="text-lg font-medium text-gw-slate mb-1">Education Sets Delivered</p>
+                    <p class="text-sm text-gw-slate-light">Across 47 provinces</p>
+
+                    <!-- Mini trend indicator -->
+                    <div class="inline-flex items-center gap-1 mt-4 px-3 py-1.5 bg-gw-sage/10 rounded-full">
+                        <svg class="w-4 h-4 text-gw-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                        <span class="text-sm font-medium text-gw-sage">+234 this week</span>
+                    </div>
+                </div>
+
+                <!-- Stat 2: Students Supported -->
+                <div class="impact-stat rounded-3xl p-8 lg:p-10 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-gw-teal/20 to-gw-teal/5 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <div class="font-display text-5xl lg:text-6xl font-bold text-gw-slate-dark mb-2">
+                        <span class="counter" data-target="8432">8,432</span>
+                    </div>
+                    <p class="text-lg font-medium text-gw-slate mb-1">Students Supported</p>
+                    <p class="text-sm text-gw-slate-light">In 156 partner schools</p>
+
+                    <div class="inline-flex items-center gap-1 mt-4 px-3 py-1.5 bg-gw-sage/10 rounded-full">
+                        <svg class="w-4 h-4 text-gw-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                        <span class="text-sm font-medium text-gw-sage">+89 this week</span>
+                    </div>
+                </div>
+
+                <!-- Stat 3: Total Goodness Generated -->
+                <div class="impact-stat rounded-3xl p-8 lg:p-10 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-gw-gold/20 to-gw-gold/5 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="font-display text-5xl lg:text-6xl font-bold text-gw-slate-dark mb-2">
+                        <span class="counter" data-target="47250">47,250</span>
+                        <span class="text-3xl lg:text-4xl ml-1">GNC</span>
+                    </div>
+                    <p class="text-lg font-medium text-gw-slate mb-1">Total Goodness Generated</p>
+                    <p class="text-sm text-gw-slate-light">≈ ₺165,375,000 in value</p>
+
+                    <div class="inline-flex items-center gap-1 mt-4 px-3 py-1.5 bg-gw-sage/10 rounded-full">
+                        <svg class="w-4 h-4 text-gw-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                        <span class="text-sm font-medium text-gw-sage">+1,847 this week</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Transparency CTA -->
+            <div class="text-center mt-14">
+                <a href="#"
+                    class="btn-primary inline-flex items-center gap-3 px-8 py-4 text-white font-semibold rounded-2xl">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    <span>View Full Transparency Report</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 4: ACADEMY SPOTLIGHT - Story Section
+         ======================================== -->
+    <section class="py-20 lg:py-28 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+                <!-- Image Side -->
+                <div class="relative order-2 lg:order-1">
+                    <div class="academy-image-container relative rounded-3xl overflow-hidden shadow-soft-lg">
+                        <!-- Main Image Placeholder -->
+                        <div
+                            class="aspect-[4/3] bg-gradient-to-br from-gw-cloud via-gw-mist to-gw-cloud flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div
+                                    class="w-32 h-32 mx-auto mb-6 bg-white/50 rounded-full flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-gw-sky/40" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                </div>
+                                <p class="text-gw-slate-light text-sm">Happy students at İyilik İlkokulu</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Impact Card -->
+                    <div
+                        class="absolute -bottom-6 -right-6 lg:bottom-8 lg:-right-8 bg-white rounded-2xl shadow-card p-5 max-w-[200px]">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div
+                                class="w-10 h-10 bg-gradient-to-br from-gw-sage to-gw-teal rounded-xl flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-gw-slate-dark">Science Kit</p>
+                                <p class="text-xs text-gw-slate-light">Delivered</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 text-xs text-gw-sage">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span>Funded by shoppers like you</span>
+                        </div>
+                    </div>
+
+                    <!-- Decorative elements -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-gw-teal/10 rounded-full -z-10"></div>
+                    <div class="absolute top-1/2 -left-8 w-16 h-16 bg-gw-sky/10 rounded-full -z-10"></div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="order-1 lg:order-2">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 bg-gw-cloud rounded-full text-sm font-medium text-gw-sky mb-6">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
+                        </svg>
+                        Academy Spotlight
+                    </span>
+
+                    <h2
+                        class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-gw-slate-dark mb-6 leading-tight">
+                        Meet the Future Leaders
+                    </h2>
+
+                    <div class="space-y-4 text-lg text-gw-slate-light mb-8">
+                        <p>
+                            Your purchases funded the <span class="font-semibold text-gw-slate">Science Kit</span> for
+                            <span class="font-semibold text-gw-sky">İyilik İlkokulu</span> in Ankara. 32 students now
+                            have hands-on tools to explore chemistry, physics, and biology.
+                        </p>
+                        <p>
+                            Through our <span class="font-semibold text-gw-teal">Volunteer Education Academy</span>,
+                            trained mentors visit these schools monthly, turning donated materials into life-changing
+                            learning experiences.
+                        </p>
+                    </div>
+
+                    <!-- Quote -->
+                    <blockquote class="relative pl-6 border-l-4 border-gw-teal mb-10">
+                        <p class="text-gw-slate italic">
+                            "When I saw the microscope for the first time, I knew I wanted to become a scientist. Thank
+                            you for believing in us."
+                        </p>
+                        <footer class="mt-3">
+                            <p class="font-medium text-gw-slate-dark">— Elif, Age 11</p>
+                            <p class="text-sm text-gw-slate-light">İyilik İlkokulu, Ankara</p>
+                        </footer>
+                    </blockquote>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#"
+                            class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-2xl">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <span>Visit Volunteer Academy</span>
+                        </a>
+                        <a href="#"
+                            class="inline-flex items-center justify-center gap-2 px-8 py-4 text-gw-slate font-semibold rounded-2xl border-2 border-gw-sky/20 hover:border-gw-sky/40 hover:bg-gw-cloud transition-all">
+                            <svg class="w-5 h-5 text-gw-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Read More Stories</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>
