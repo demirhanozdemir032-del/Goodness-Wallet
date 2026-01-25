@@ -27,7 +27,7 @@ services:
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
     volumes:
-      - ./wordpress:/var/www/html
+      - ./goodness-wallet:/var/www/html
 
 volumes:
   db_data:
