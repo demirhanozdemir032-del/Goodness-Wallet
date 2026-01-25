@@ -1,8 +1,13 @@
 <?php
 /**
- * Template Name: Homepage (Deprecated - now front-page.php)
+ * The front page template file
+ *
+ * This template is used ONLY for the site's homepage.
+ * Other pages will use page.php template.
+ *
+ * @package GoodnessWallet
  */
-// Redirection logic removed to allow Shortcode approach if needed
+
 get_header(); ?>
 
 <!-- Page Specific Styles from homepage.html -->
