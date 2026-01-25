@@ -77,3 +77,67 @@ class GW_Footer_Menu_Walker extends Walker_Nav_Menu
 
 // Include Shop Shortcode
 require get_template_directory() . '/shortcode-shop.php';
+
+/**
+ * WooCommerce Template Override
+ * Ensures WooCommerce pages use the correct templates instead of page.php or front-page.php
+ */
+function gw_woocommerce_template_override($template)
+{
+    // If this is the shop page, product archive, or product taxonomy
+    if (is_shop() || is_product_category() || is_product_tag() || is_product_taxonomy()) {
+        $new_template = locate_template(array('woocommerce/archive-product.php'));
+        if (!empty($new_template)) {
+            return $new_template;
+        }
+    }
+
+    // If this is a single product page
+    if (is_product()) {
+        $new_template = locate_template(array('woocommerce/single-product.php'));
+        if (!empty($new_template)) {
+            return $new_template;
+        }
+    }
+
+    // If this is any other WooCommerce page (cart, checkout, account)
+    if (function_exists('is_woocommerce') && is_woocommerce()) {
+        $new_template = locate_template(array('woocommerce.php'));
+        if (!empty($new_template)) {
+            return $new_template;
+        }
+    }
+
+    // For cart page
+    if (function_exists('is_cart') && is_cart()) {
+        $new_template = locate_template(array('woocommerce.php'));
+        if (!empty($new_template)) {
+            return $new_template;
+        }
+    }
+
+    // For checkout page
+    if (function_exists('is_checkout') && is_checkout()) {
+        $new_template = locate_template(array('woocommerce.php'));
+        if (!empty($new_template)) {
+            return $new_template;
+        }
+    }
+
+    // For account page
+    if (function_exists('is_account_page') && is_account_page()) {
+        $new_template = locate_template(array('woocommerce.php'));
+        if (!empty($new_template)) {
+            return $new_template;
+        }
+    }
+
+    return $template;
+}
+add_filter('template_include', 'gw_woocommerce_template_override', 99);
+
+/**
+ * Remove default WooCommerce wrappers
+ */
+remove_action('woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10);
+remove_action('woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10);
