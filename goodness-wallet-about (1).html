@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | GoodnessWallet - Our Story</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gw': {
+                            'sky': '#0EA5E9',
+                            'sky-light': '#38BDF8',
+                            'sky-dark': '#0284C7',
+                            'ocean': '#0369A1',
+                            'teal': '#14B8A6',
+                            'teal-light': '#5EEAD4',
+                            'sage': '#10B981',
+                            'cloud': '#F0F9FF',
+                            'mist': '#E0F2FE',
+                            'frost': '#F8FAFC',
+                            'slate': '#475569',
+                            'slate-light': '#64748B',
+                            'slate-dark': '#334155',
+                            'gold': '#F59E0B',
+                            'gold-light': '#FCD34D',
+                            'gold-dark': '#D97706',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Outfit', 'sans-serif'],
+                        'body': ['DM Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #334155;
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Floating card effect */
+        .floating-card {
+            background: white;
+            border: 1px solid rgba(14, 165, 233, 0.1);
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.02),
+                0 2px 4px -2px rgba(0, 0, 0, 0.02);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .floating-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 25px 50px -12px rgba(14, 165, 233, 0.12),
+                0 12px 24px -8px rgba(0, 0, 0, 0.04);
+            border-color: rgba(14, 165, 233, 0.2);
+        }
+        
+        /* Manifesto card */
+        .manifesto-card {
+            background: white;
+            box-shadow: 
+                0 32px 64px -12px rgba(14, 165, 233, 0.1),
+                0 16px 32px -8px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Primary button */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.35);
+        }
+        
+        /* Timeline */
+        .timeline-line {
+            background: linear-gradient(180deg, transparent 0%, #14B8A6 10%, #14B8A6 90%, transparent 100%);
+        }
+        
+        .timeline-dot {
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-dot.active {
+            background: #F59E0B;
+            box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.15);
+        }
+        
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        
+        /* Subtle float animation */
+        .float-subtle {
+            animation: floatSubtle 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatSubtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        
+        /* Team photo hover */
+        .team-photo {
+            transition: all 0.4s ease;
+        }
+        
+        .team-photo:hover img {
+            transform: scale(1.02);
+        }
+        
+        .team-photo img {
+            transition: transform 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- ========================================
+         SECTION 1: HERO (Ultra-Clean)
+         ======================================== -->
+    <section class="min-h-screen flex items-center relative overflow-hidden">
+        <!-- Subtle gradient mesh background -->
+        <div class="absolute inset-0">
+            <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-gw-mist/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+            <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gw-cloud/60 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-32 lg:py-40 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32 items-center">
+                
+                <!-- Left: Typography -->
+                <div class="max-w-xl">
+                    <!-- Minimal label -->
+                    <div class="flex items-center gap-3 mb-10 fade-up">
+                        <div class="w-8 h-px bg-gw-teal"></div>
+                        <span class="text-gw-slate-light text-sm font-medium uppercase tracking-widest">Our Story</span>
+                    </div>
+                    
+                    <!-- Clean headline -->
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-slate-900 leading-[1.1] tracking-tight mb-8 fade-up delay-100">
+                        The<br>
+                        <span class="gradient-text">GoodnessWallet</span><br>
+                        Story
+                    </h1>
+                    
+                    <!-- Refined subtext -->
+                    <p class="text-lg text-gw-slate-light leading-relaxed fade-up delay-200">
+                        Where technology meets compassion. We're reimagining how giving works — transparent, instant, and deeply human.
+                    </p>
+                </div>
+                
+                <!-- Right: Manifesto Card -->
+                <div class="fade-up delay-300">
+                    <div class="manifesto-card rounded-3xl p-10 lg:p-12 float-subtle">
+                        <!-- Quote mark -->
+                        <div class="text-gw-sky/20 text-8xl font-serif leading-none mb-4">"</div>
+                        
+                        <!-- Quote text -->
+                        <p class="font-display text-2xl lg:text-3xl font-medium text-slate-800 leading-relaxed mb-8">
+                            We didn't just build a wallet. We built a bridge between kindness and impact.
+                        </p>
+                        
+                        <!-- Attribution -->
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-gw-sky to-gw-teal rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-display font-semibold text-slate-900">The Founding Team</p>
+                                <p class="text-sm text-gw-slate-light">Est. 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Scroll hint -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2">
+            <div class="w-6 h-10 border-2 border-slate-300 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-slate-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 2: OUR MISSION (Minimal Grid)
+         ======================================== -->
+    <section class="py-32 lg:py-48 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32 items-start">
+                
+                <!-- Left: Statement -->
+                <div class="lg:sticky lg:top-32 fade-up">
+                    <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.15]">
+                        We believe in<br>
+                        <span class="gradient-text">transparency.</span>
+                    </h2>
+                </div>
+                
+                <!-- Right: Vision Text -->
+                <div class="space-y-8 fade-up delay-200">
+                    <p class="text-xl text-gw-slate leading-relaxed">
+                        Traditional charity is broken. Donors give, but rarely know where their money goes. Reports are vague. Impact is uncertain. Trust erodes.
+                    </p>
+                    
+                    <p class="text-xl text-gw-slate leading-relaxed">
+                        We built GoodnessWallet to fix this. Every transaction, every GoodnessCoin, every educational supply — tracked, verified, and visible. When you shop with us, you don't just donate. You witness transformation.
+                    </p>
+                    
+                    <p class="text-xl text-gw-slate leading-relaxed">
+                        Our mission is simple: make kindness accountable. Because when people see their impact, they give more. They trust more. They change more lives.
+                    </p>
+                    
+                    <!-- Simple stats -->
+                    <div class="flex flex-wrap gap-12 pt-8">
+                        <div>
+                            <p class="font-display text-4xl font-bold text-slate-900">100%</p>
+                            <p class="text-gw-slate-light mt-1">Transparent</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-4xl font-bold text-slate-900">8,000+</p>
+                            <p class="text-gw-slate-light mt-1">Students Helped</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-4xl font-bold text-slate-900">47</p>
+                            <p class="text-gw-slate-light mt-1">Provinces</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 3: CORE VALUES (Floating Cards)
+         ======================================== -->
+    <section class="py-32 lg:py-48 bg-slate-50/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center mb-20 lg:mb-28">
+                <div class="flex items-center justify-center gap-3 mb-8 fade-up">
+                    <div class="w-8 h-px bg-gw-teal"></div>
+                    <span class="text-gw-slate-light text-sm font-medium uppercase tracking-widest">What We Stand For</span>
+                    <div class="w-8 h-px bg-gw-teal"></div>
+                </div>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-slate-900 fade-up delay-100">
+                    Our Core Values
+                </h2>
+            </div>
+            
+            <!-- Value Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+                
+                <!-- Card 1: Transparency -->
+                <div class="floating-card rounded-3xl p-10 lg:p-12 fade-up delay-100">
+                    <div class="w-14 h-14 mb-8 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-gw-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.25">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </div>
+                    
+                    <h3 class="font-display text-2xl font-semibold text-slate-900 mb-4">
+                        Radical Transparency
+                    </h3>
+                    
+                    <p class="text-gw-slate-light leading-relaxed">
+                        Every cent tracked. Every transaction visible. We believe donors deserve to see exactly where their kindness lands.
+                    </p>
+                </div>
+                
+                <!-- Card 2: Empowerment -->
+                <div class="floating-card rounded-3xl p-10 lg:p-12 fade-up delay-200">
+                    <div class="w-14 h-14 mb-8 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-gw-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.25">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    
+                    <h3 class="font-display text-2xl font-semibold text-slate-900 mb-4">
+                        Empowerment
+                    </h3>
+                    
+                    <p class="text-gw-slate-light leading-relaxed">
+                        Not charity, but opportunity. We equip students with tools and mentorship to build their own futures.
+                    </p>
+                </div>
+                
+                <!-- Card 3: Community -->
+                <div class="floating-card rounded-3xl p-10 lg:p-12 fade-up delay-300">
+                    <div class="w-14 h-14 mb-8 flex items-center justify-center">
+                        <svg class="w-10 h-10 text-gw-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.25">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    
+                    <h3 class="font-display text-2xl font-semibold text-slate-900 mb-4">
+                        Community First
+                    </h3>
+                    
+                    <p class="text-gw-slate-light leading-relaxed">
+                        Built by thousands of daily acts of kindness. You are not a donor — you are GoodnessWallet.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 4: TEAM (Clean Portrait Grid)
+         ======================================== -->
+    <section class="py-32 lg:py-48 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center mb-20 lg:mb-28">
+                <div class="flex items-center justify-center gap-3 mb-8 fade-up">
+                    <div class="w-8 h-px bg-gw-teal"></div>
+                    <span class="text-gw-slate-light text-sm font-medium uppercase tracking-widest">The People</span>
+                    <div class="w-8 h-px bg-gw-teal"></div>
+                </div>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-slate-900 fade-up delay-100">
+                    Meet Our Team
+                </h2>
+            </div>
+            
+            <!-- Team Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                
+                <!-- Team Member 1 -->
+                <div class="team-photo text-center fade-up delay-100">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 mb-6">
+                        <img 
+                            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=533&fit=crop&crop=face" 
+                            alt="Emre Yilmaz" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <h4 class="font-display text-lg font-semibold text-slate-900">Emre Yilmaz</h4>
+                    <p class="text-gw-slate-light text-sm mt-1">Founder & CEO</p>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-photo text-center fade-up delay-200">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 mb-6">
+                        <img 
+                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=533&fit=crop&crop=face" 
+                            alt="Ayse Demir" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <h4 class="font-display text-lg font-semibold text-slate-900">Ayse Demir</h4>
+                    <p class="text-gw-slate-light text-sm mt-1">Co-Founder & CTO</p>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-photo text-center fade-up delay-300">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 mb-6">
+                        <img 
+                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=533&fit=crop&crop=face" 
+                            alt="Mehmet Kaya" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <h4 class="font-display text-lg font-semibold text-slate-900">Mehmet Kaya</h4>
+                    <p class="text-gw-slate-light text-sm mt-1">Head of Impact</p>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="team-photo text-center fade-up delay-400">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 mb-6">
+                        <img 
+                            src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=533&fit=crop&crop=face" 
+                            alt="Zeynep Ozturk" 
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <h4 class="font-display text-lg font-semibold text-slate-900">Zeynep Ozturk</h4>
+                    <p class="text-gw-slate-light text-sm mt-1">Head of Community</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 5: JOURNEY TIMELINE (Vertical & Simple)
+         ======================================== -->
+    <section class="py-32 lg:py-48 bg-slate-50/50">
+        <div class="max-w-3xl mx-auto px-6 lg:px-12">
+            <!-- Section Header -->
+            <div class="text-center mb-20 lg:mb-28">
+                <div class="flex items-center justify-center gap-3 mb-8 fade-up">
+                    <div class="w-8 h-px bg-gw-teal"></div>
+                    <span class="text-gw-slate-light text-sm font-medium uppercase tracking-widest">Milestones</span>
+                    <div class="w-8 h-px bg-gw-teal"></div>
+                </div>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-slate-900 fade-up delay-100">
+                    Our Journey
+                </h2>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="relative">
+                <!-- Vertical Line -->
+                <div class="absolute left-4 lg:left-1/2 top-0 bottom-0 w-px timeline-line lg:-translate-x-1/2"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-28 lg:space-y-36">
+                    
+                    <!-- 2023 -->
+                    <div class="relative flex items-start gap-10 lg:gap-16 fade-up">
+                        <!-- Dot -->
+                        <div class="absolute left-4 lg:left-1/2 top-2 w-3 h-3 bg-gw-teal rounded-full -translate-x-1/2 timeline-dot"></div>
+                        
+                        <!-- Content -->
+                        <div class="pl-12 lg:pl-0 lg:w-1/2 lg:pr-16 lg:text-right">
+                            <span class="text-gw-teal font-display font-semibold text-sm uppercase tracking-wider">2023</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-900 mt-2 mb-3">The Spark</h3>
+                            <p class="text-gw-slate-light leading-relaxed">
+                                A simple question: "Where does my donation really go?" The idea for GoodnessWallet is born from a desire for radical transparency in giving.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2024 Q1 -->
+                    <div class="relative flex items-start gap-10 lg:gap-16 fade-up">
+                        <div class="absolute left-4 lg:left-1/2 top-2 w-3 h-3 bg-gw-teal rounded-full -translate-x-1/2 timeline-dot"></div>
+                        
+                        <div class="pl-12 lg:pl-0 lg:w-1/2 lg:ml-auto lg:pl-16">
+                            <span class="text-gw-sky font-display font-semibold text-sm uppercase tracking-wider">2024 Q1</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-900 mt-2 mb-3">First GNC Minted</h3>
+                            <p class="text-gw-slate-light leading-relaxed">
+                                Our first GoodnessCoin is created. The transparency ledger goes live. Every transaction becomes permanently accountable.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2024 Q3 -->
+                    <div class="relative flex items-start gap-10 lg:gap-16 fade-up">
+                        <div class="absolute left-4 lg:left-1/2 top-2 w-3 h-3 bg-gw-teal rounded-full -translate-x-1/2 timeline-dot"></div>
+                        
+                        <div class="pl-12 lg:pl-0 lg:w-1/2 lg:pr-16 lg:text-right">
+                            <span class="text-gw-sage font-display font-semibold text-sm uppercase tracking-wider">2024 Q3</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-900 mt-2 mb-3">1,000 Students</h3>
+                            <p class="text-gw-slate-light leading-relaxed">
+                                Our first major milestone. 1,000 students across 15 provinces receive education supplies funded entirely by GNC.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 2025 (Active) -->
+                    <div class="relative flex items-start gap-10 lg:gap-16 fade-up">
+                        <div class="absolute left-4 lg:left-1/2 top-2 w-4 h-4 -ml-0.5 lg:-ml-0 bg-gw-gold rounded-full -translate-x-1/2 timeline-dot active"></div>
+                        
+                        <div class="pl-12 lg:pl-0 lg:w-1/2 lg:ml-auto lg:pl-16">
+                            <span class="text-gw-gold font-display font-semibold text-sm uppercase tracking-wider">2025 — Now</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-900 mt-2 mb-3">Global Expansion</h3>
+                            <p class="text-gw-slate-light leading-relaxed">
+                                8,000+ students. 600+ schools. 47 provinces. The Volunteer Academy launches. The movement crosses borders.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Future -->
+                    <div class="relative flex items-start gap-10 lg:gap-16 fade-up">
+                        <div class="absolute left-4 lg:left-1/2 top-2 w-3 h-3 bg-slate-200 rounded-full -translate-x-1/2 border-2 border-dashed border-slate-300 timeline-dot"></div>
+                        
+                        <div class="pl-12 lg:pl-0 lg:w-1/2 lg:pr-16 lg:text-right">
+                            <span class="text-slate-400 font-display font-semibold text-sm uppercase tracking-wider">2026+</span>
+                            <h3 class="font-display text-2xl font-bold text-slate-900 mt-2 mb-3">The Vision</h3>
+                            <p class="text-gw-slate-light leading-relaxed">
+                                1 million students worldwide. A new global standard for transparent, verifiable impact in philanthropy.
+                            </p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SECTION 6: FOOTER CTA (Light & Inviting)
+         ======================================== -->
+    <section class="py-32 lg:py-40 bg-gw-cloud relative overflow-hidden">
+        <!-- Subtle decorative elements -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/60 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gw-mist/40 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+        
+        <div class="max-w-3xl mx-auto px-6 lg:px-12 text-center relative z-10">
+            <!-- Headline -->
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-8 fade-up">
+                Join us on<br>
+                <span class="gradient-text">this journey.</span>
+            </h2>
+            
+            <!-- Subtext -->
+            <p class="text-xl text-gw-slate-light max-w-xl mx-auto mb-12 fade-up delay-100">
+                Whether you shop, volunteer, or simply share our story — you become part of something bigger. Ready?
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up delay-200">
+                <a href="#" class="btn-primary inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-white font-display font-semibold text-lg">
+                    <span>Become a Member</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+                <a href="#" class="inline-flex items-center justify-center gap-2 px-10 py-5 rounded-2xl text-gw-slate font-display font-medium text-lg hover:text-gw-sky transition-colors">
+                    <span>View Impact Report</span>
+                </a>
+            </div>
+            
+            <!-- Trust indicators -->
+            <div class="flex flex-wrap items-center justify-center gap-8 mt-16 text-gw-slate-light fade-up delay-300">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-gw-teal" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>100% Transparent</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-gw-teal" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Verified Impact</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-gw-teal" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>12,000+ Community</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // Intersection Observer for fade-up animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

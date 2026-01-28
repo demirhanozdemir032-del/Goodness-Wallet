@@ -1,0 +1,22 @@
+{
+  "name": "nextcore",
+  "version": "1.0.0",
+  "description": "Premium WordPress Theme with TailwindCSS",
+  "author": "Goodness Wallet Team",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "WordPress",
+    "Theme",
+    "TailwindCSS"
+  ],
+  "devDependencies": {
+    "tailwindcss": "^3.4.1",
+    "postcss": "^8.4.35",
+    "autoprefixer": "^10.4.17",
+    "concurrently": "^8.2.2"
+  },
+  "scripts": {
+    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify",
+    "dev": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --watch"
+  }
+}

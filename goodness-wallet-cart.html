@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Goodness Bag | GoodnessWallet</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gw': {
+                            'sky': '#0EA5E9',
+                            'sky-light': '#38BDF8',
+                            'sky-dark': '#0284C7',
+                            'ocean': '#0369A1',
+                            'teal': '#14B8A6',
+                            'teal-light': '#5EEAD4',
+                            'sage': '#10B981',
+                            'cloud': '#F0F9FF',
+                            'mist': '#E0F2FE',
+                            'frost': '#F8FAFC',
+                            'slate': '#475569',
+                            'slate-light': '#64748B',
+                            'slate-dark': '#334155',
+                            'gold': '#F59E0B',
+                            'gold-light': '#FCD34D',
+                            'gold-dark': '#D97706',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Outfit', 'sans-serif'],
+                        'body': ['DM Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #334155;
+            background-color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* ==========================================
+           PRODUCT CARDS
+           ========================================== */
+        .product-card {
+            background: white;
+            border: 1px solid rgba(14, 165, 233, 0.06);
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.02),
+                0 2px 4px -2px rgba(0, 0, 0, 0.02);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .product-card:hover {
+            box-shadow: 
+                0 20px 40px -12px rgba(14, 165, 233, 0.1),
+                0 8px 16px -6px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Remove animation */
+        .product-card.removing {
+            animation: removeItem 0.4s ease-out forwards;
+        }
+        
+        @keyframes removeItem {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+        }
+        
+        /* ==========================================
+           GLASSMORPHISM SUMMARY
+           ========================================== */
+        .glass-summary {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 
+                0 25px 50px -12px rgba(14, 165, 233, 0.1),
+                0 12px 24px -8px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* ==========================================
+           QUANTITY SELECTOR
+           ========================================== */
+        .qty-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .qty-btn:hover {
+            background: #0EA5E9;
+            color: white;
+        }
+        
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* ==========================================
+           PROGRESS BAR
+           ========================================== */
+        .progress-bar {
+            background: linear-gradient(90deg, #0EA5E9, #14B8A6);
+            transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .progress-glow {
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+        }
+        
+        /* ==========================================
+           PRIMARY BUTTON
+           ========================================== */
+        .btn-checkout {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .btn-checkout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .btn-checkout:hover::before {
+            left: 100%;
+        }
+        
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.4);
+        }
+        
+        /* ==========================================
+           GNC BADGE
+           ========================================== */
+        .gnc-badge {
+            background: linear-gradient(135deg, rgba(252, 211, 77, 0.15), rgba(245, 158, 11, 0.15));
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        /* ==========================================
+           CROSS-SELL CAROUSEL
+           ========================================== */
+        .addon-card {
+            background: white;
+            border: 1px solid rgba(14, 165, 233, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .addon-card:hover {
+            border-color: rgba(14, 165, 233, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.12);
+        }
+        
+        .addon-card:hover .addon-btn {
+            background: #0EA5E9;
+            color: white;
+        }
+        
+        /* ==========================================
+           EMPTY STATE
+           ========================================== */
+        .empty-illustration {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* ==========================================
+           ANIMATIONS
+           ========================================== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        
+        /* Tabular nums for prices */
+        .price {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-gw-frost min-h-screen">
+
+    <!-- ==========================================
+         HEADER (Minimal)
+         ========================================== -->
+    <header class="bg-white/80 backdrop-blur-lg border-b border-slate-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-gw-sky to-gw-teal rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-semibold text-slate-900">GoodnessWallet</span>
+                </a>
+                
+                <!-- Back to shop -->
+                <a href="#" class="inline-flex items-center gap-2 text-gw-slate-light hover:text-gw-sky transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span class="font-medium">Continue Shopping</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN CART CONTENT
+         ========================================== -->
+    <main class="max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-16">
+        
+        <!-- Page Header -->
+        <div class="mb-12 fade-up">
+            <h1 class="font-display text-4xl lg:text-5xl font-bold text-slate-900 mb-2">
+                Your Goodness Bag
+            </h1>
+            <p class="text-gw-slate-light">
+                <span class="font-medium text-slate-700">3 items</span> ready to make an impact
+            </p>
+        </div>
+        
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            
+            <!-- ==========================================
+                 LEFT COLUMN: THE BASKET (65%)
+                 ========================================== -->
+            <div class="lg:col-span-7 xl:col-span-8 space-y-6">
+                
+                <!-- Product Card 1 -->
+                <div class="product-card rounded-3xl p-6 lg:p-8 fade-up delay-100" id="product-1">
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <!-- Product Image -->
+                        <div class="flex-shrink-0">
+                            <div class="w-full sm:w-36 h-36 bg-slate-50 rounded-2xl overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&h=300&fit=crop" 
+                                    alt="Vintage Chanel Classic Flap" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                        
+                        <!-- Product Details -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div>
+                                    <p class="text-xs text-gw-slate-light uppercase tracking-wider mb-1">Chanel</p>
+                                    <h3 class="font-display text-lg font-semibold text-slate-900">
+                                        1980s Classic Flap Bag
+                                    </h3>
+                                    <p class="text-sm text-gw-slate-light mt-1">Vintage • Excellent Condition</p>
+                                </div>
+                                <!-- Remove button -->
+                                <button 
+                                    onclick="removeProduct('product-1')"
+                                    class="text-slate-300 hover:text-red-400 transition-colors p-1"
+                                    aria-label="Remove item"
+                                >
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <!-- Impact Badge -->
+                            <div class="gnc-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full mb-4">
+                                <svg class="w-4 h-4 text-gw-gold" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-gw-gold-dark">Earns 40.5 GNC</span>
+                            </div>
+                            
+                            <!-- Price & Quantity -->
+                            <div class="flex items-center justify-between">
+                                <p class="font-display text-2xl font-bold text-slate-900 price">₺142,000</p>
+                                
+                                <!-- Quantity Selector -->
+                                <div class="flex items-center gap-3 bg-slate-50 rounded-xl p-1">
+                                    <button class="qty-btn w-9 h-9 rounded-lg flex items-center justify-center text-gw-slate-light bg-white border border-slate-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                        </svg>
+                                    </button>
+                                    <span class="font-display font-semibold text-slate-900 w-6 text-center">1</span>
+                                    <button class="qty-btn w-9 h-9 rounded-lg flex items-center justify-center text-gw-slate-light bg-white border border-slate-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="product-card rounded-3xl p-6 lg:p-8 fade-up delay-200" id="product-2">
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-full sm:w-36 h-36 bg-slate-50 rounded-2xl overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=300&h=300&fit=crop" 
+                                    alt="Rolex Submariner" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div>
+                                    <p class="text-xs text-gw-slate-light uppercase tracking-wider mb-1">Rolex</p>
+                                    <h3 class="font-display text-lg font-semibold text-slate-900">
+                                        Submariner Date 1968
+                                    </h3>
+                                    <p class="text-sm text-gw-slate-light mt-1">Rare • Collector's Edition</p>
+                                </div>
+                                <button 
+                                    onclick="removeProduct('product-2')"
+                                    class="text-slate-300 hover:text-red-400 transition-colors p-1"
+                                    aria-label="Remove item"
+                                >
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="gnc-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full mb-4">
+                                <svg class="w-4 h-4 text-gw-gold" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-gw-gold-dark">Earns 138.5 GNC</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <p class="font-display text-2xl font-bold text-slate-900 price">₺485,000</p>
+                                
+                                <div class="flex items-center gap-3 bg-slate-50 rounded-xl p-1">
+                                    <button class="qty-btn w-9 h-9 rounded-lg flex items-center justify-center text-gw-slate-light bg-white border border-slate-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                        </svg>
+                                    </button>
+                                    <span class="font-display font-semibold text-slate-900 w-6 text-center">1</span>
+                                    <button class="qty-btn w-9 h-9 rounded-lg flex items-center justify-center text-gw-slate-light bg-white border border-slate-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Card 3 -->
+                <div class="product-card rounded-3xl p-6 lg:p-8 fade-up delay-300" id="product-3">
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-full sm:w-36 h-36 bg-slate-50 rounded-2xl overflow-hidden">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=300&h=300&fit=crop" 
+                                    alt="Cartier Love Bracelet" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <div>
+                                    <p class="text-xs text-gw-slate-light uppercase tracking-wider mb-1">Cartier</p>
+                                    <h3 class="font-display text-lg font-semibold text-slate-900">
+                                        Love Bracelet 18K Gold
+                                    </h3>
+                                    <p class="text-sm text-gw-slate-light mt-1">Pre-Owned • Like New</p>
+                                </div>
+                                <button 
+                                    onclick="removeProduct('product-3')"
+                                    class="text-slate-300 hover:text-red-400 transition-colors p-1"
+                                    aria-label="Remove item"
+                                >
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <div class="gnc-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full mb-4">
+                                <svg class="w-4 h-4 text-gw-gold" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                                <span class="text-sm font-medium text-gw-gold-dark">Earns 48.0 GNC</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <p class="font-display text-2xl font-bold text-slate-900 price">₺168,000</p>
+                                
+                                <div class="flex items-center gap-3 bg-slate-50 rounded-xl p-1">
+                                    <button class="qty-btn w-9 h-9 rounded-lg flex items-center justify-center text-gw-slate-light bg-white border border-slate-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                        </svg>
+                                    </button>
+                                    <span class="font-display font-semibold text-slate-900 w-6 text-center">1</span>
+                                    <button class="qty-btn w-9 h-9 rounded-lg flex items-center justify-center text-gw-slate-light bg-white border border-slate-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- ==========================================
+                 RIGHT COLUMN: THE SUMMARY (35%, Sticky)
+                 ========================================== -->
+            <div class="lg:col-span-5 xl:col-span-4">
+                <div class="glass-summary rounded-3xl p-8 sticky top-24 fade-up">
+                    
+                    <!-- Impact Calculator -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm font-medium text-slate-700">Your Impact Progress</span>
+                            <span class="text-sm text-gw-teal font-semibold">227 GNC</span>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="relative h-3 bg-slate-100 rounded-full overflow-hidden mb-3">
+                            <div class="progress-bar progress-glow h-full rounded-full" style="width: 75%;"></div>
+                        </div>
+                        
+                        <!-- Badge Progress -->
+                        <div class="bg-gw-gold/10 border border-gw-gold/20 rounded-2xl p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-gw-gold-light to-gw-gold rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-900">73 GNC away from</p>
+                                    <p class="text-sm font-bold text-gw-gold-dark">"Scholarship Savior" Badge!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Divider -->
+                    <div class="h-px bg-slate-100 mb-6"></div>
+                    
+                    <!-- Cost Breakdown -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gw-slate-light">Subtotal</span>
+                            <span class="font-display font-semibold text-slate-900 price">₺795,000</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gw-slate-light">Shipping</span>
+                            <span class="text-gw-teal font-medium">Free</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-gw-slate-light">Impact Generated</span>
+                            <span class="font-display font-semibold text-gw-gold-dark price">+227 GNC</span>
+                        </div>
+                        
+                        <!-- Divider -->
+                        <div class="h-px bg-slate-100"></div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-semibold text-slate-900">Total</span>
+                            <span class="font-display text-2xl font-bold text-slate-900 price">₺795,000</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Primary Action -->
+                    <button class="btn-checkout w-full py-5 rounded-2xl text-white font-display font-semibold text-lg mb-6">
+                        <span class="flex items-center justify-center gap-2">
+                            <span>Proceed to Checkout</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    <!-- Impact message -->
+                    <p class="text-center text-sm text-gw-slate-light mb-6">
+                        This purchase funds <span class="font-semibold text-gw-teal">64 Science Kits</span> for students
+                    </p>
+                    
+                    <!-- Trust Indicators -->
+                    <div class="flex items-center justify-center gap-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-center gap-2 text-gw-slate-light">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            <span class="text-xs">SSL Secure</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gw-slate-light">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            <span class="text-xs">Verified NGO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- ==========================================
+             CROSS-SELL: "LAST MILE" OF GOODNESS
+             ========================================== -->
+        <section class="mt-20 lg:mt-28 fade-up">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-slate-900 mb-1">
+                        Add Extra Goodness
+                    </h2>
+                    <p class="text-gw-slate-light">Small add-ons, big impact</p>
+                </div>
+                
+                <!-- Carousel nav -->
+                <div class="flex items-center gap-2">
+                    <button class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gw-slate-light hover:text-gw-sky hover:border-gw-sky transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-gw-slate-light hover:text-gw-sky hover:border-gw-sky transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Addon Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
+                
+                <!-- Addon 1 -->
+                <div class="addon-card rounded-2xl p-4 text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 bg-gw-sky/10 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display font-semibold text-slate-900 text-sm mb-1">Pencil Set</h4>
+                    <p class="text-xs text-gw-slate-light mb-3">12 Quality Pencils</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-slate-900 price">₺35</span>
+                        <button class="addon-btn w-8 h-8 rounded-lg bg-slate-100 text-gw-slate-light flex items-center justify-center transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Addon 2 -->
+                <div class="addon-card rounded-2xl p-4 text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 bg-gw-teal/10 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display font-semibold text-slate-900 text-sm mb-1">Notebook</h4>
+                    <p class="text-xs text-gw-slate-light mb-3">100 Page Ruled</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-slate-900 price">₺25</span>
+                        <button class="addon-btn w-8 h-8 rounded-lg bg-slate-100 text-gw-slate-light flex items-center justify-center transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Addon 3 -->
+                <div class="addon-card rounded-2xl p-4 text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 bg-gw-gold/10 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display font-semibold text-slate-900 text-sm mb-1">Science Kit</h4>
+                    <p class="text-xs text-gw-slate-light mb-3">Basic Experiments</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-slate-900 price">₺150</span>
+                        <button class="addon-btn w-8 h-8 rounded-lg bg-slate-100 text-gw-slate-light flex items-center justify-center transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Addon 4 -->
+                <div class="addon-card rounded-2xl p-4 text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 bg-gw-sage/10 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display font-semibold text-slate-900 text-sm mb-1">Art Supplies</h4>
+                    <p class="text-xs text-gw-slate-light mb-3">Colors & Brushes</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-slate-900 price">₺85</span>
+                        <button class="addon-btn w-8 h-8 rounded-lg bg-slate-100 text-gw-slate-light flex items-center justify-center transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Addon 5 -->
+                <div class="addon-card rounded-2xl p-4 text-center">
+                    <div class="w-16 h-16 mx-auto mb-3 bg-gw-sky/10 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-gw-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-display font-semibold text-slate-900 text-sm mb-1">Calculator</h4>
+                    <p class="text-xs text-gw-slate-light mb-3">Scientific Model</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-slate-900 price">₺120</span>
+                        <button class="addon-btn w-8 h-8 rounded-lg bg-slate-100 text-gw-slate-light flex items-center justify-center transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- ==========================================
+         EMPTY STATE (Hidden by default)
+         ========================================== -->
+    <div id="empty-state" class="hidden max-w-lg mx-auto px-6 py-32 text-center">
+        <!-- Floating illustration -->
+        <div class="empty-illustration mb-10">
+            <svg class="w-48 h-48 mx-auto" viewBox="0 0 200 200" fill="none">
+                <!-- Wallet outline -->
+                <rect x="40" y="60" width="120" height="80" rx="16" stroke="#E2E8F0" stroke-width="3" fill="white"/>
+                <rect x="50" y="70" width="100" height="20" rx="4" fill="#F1F5F9"/>
+                <rect x="50" y="100" width="60" height="8" rx="2" fill="#E2E8F0"/>
+                <rect x="50" y="115" width="40" height="8" rx="2" fill="#E2E8F0"/>
+                
+                <!-- Floating elements -->
+                <circle cx="150" cy="50" r="15" fill="#E0F2FE" opacity="0.8"/>
+                <circle cx="50" cy="150" r="10" fill="#CCFBF1" opacity="0.8"/>
+                <circle cx="165" cy="130" r="8" fill="#FEF3C7" opacity="0.8"/>
+                
+                <!-- Heart -->
+                <path d="M100 45 L103 41 C106 38, 112 38, 115 41 C118 44, 118 49, 115 52 L100 65 L85 52 C82 49, 82 44, 85 41 C88 38, 94 38, 97 41 L100 45Z" fill="#0EA5E9" opacity="0.3"/>
+            </svg>
+        </div>
+        
+        <h2 class="font-display text-2xl font-bold text-slate-900 mb-3">
+            Your Goodness Bag is Empty
+        </h2>
+        <p class="text-gw-slate-light mb-8 leading-relaxed">
+            Every purchase you make here creates real impact. Start exploring our collection and begin your journey of giving.
+        </p>
+        
+        <a href="#" class="btn-checkout inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-white font-display font-semibold">
+            <span>Start Your Impact Journey</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Intersection Observer for fade-up animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Remove product with animation
+        function removeProduct(productId) {
+            const product = document.getElementById(productId);
+            if (product) {
+                product.classList.add('removing');
+                setTimeout(() => {
+                    product.remove();
+                    checkEmptyCart();
+                }, 400);
+            }
+        }
+        
+        // Check if cart is empty
+        function checkEmptyCart() {
+            const products = document.querySelectorAll('.product-card');
+            const emptyState = document.getElementById('empty-state');
+            const mainContent = document.querySelector('main');
+            
+            if (products.length === 0) {
+                mainContent.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+            }
+        }
+        
+        // Quantity buttons (demo functionality)
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const qtyDisplay = this.parentElement.querySelector('span');
+                let qty = parseInt(qtyDisplay.textContent);
+                
+                if (this.querySelector('path[d*="M12 4v16"]')) {
+                    // Plus button
+                    qty++;
+                } else {
+                    // Minus button
+                    qty = Math.max(1, qty - 1);
+                }
+                
+                qtyDisplay.textContent = qty;
+            });
+        });
+    </script>
+
+</body>
+</html>

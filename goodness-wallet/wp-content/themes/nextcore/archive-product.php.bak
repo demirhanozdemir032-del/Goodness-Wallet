@@ -1,0 +1,600 @@
+<?php
+/**
+ * The Template for displaying product archives, including the main shop page which is a post type archive
+ *
+ * @package nextcore
+ */
+
+get_header(); ?>
+
+<!-- Font & Tailwind Config (from HTML) -->
+<style>
+    /* Premium Product Card */
+    .product-card {
+        position: relative;
+        background: #FFFFFF;
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .product-card:hover .product-shadow {
+        opacity: 1;
+        transform: translateY(8px) scale(0.95);
+    }
+
+    .product-shadow {
+        position: absolute;
+        bottom: -20px;
+        left: 10%;
+        right: 10%;
+        height: 40px;
+        background: radial-gradient(ellipse at center, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+        filter: blur(15px);
+        opacity: 0;
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .product-image-container {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.08);
+    }
+
+    .glass-badge {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+
+    .gnc-reward-pill {
+        position: relative;
+        background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.1), 0 4px 15px -3px rgba(245, 158, 11, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        transition: all 0.4s ease;
+    }
+
+    .gnc-reward-pill::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        background: linear-gradient(135deg, rgba(252, 211, 77, 0.5) 0%, rgba(245, 158, 11, 0.3) 100%);
+        border-radius: inherit;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .product-card:hover .gnc-reward-pill {
+        box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2), 0 8px 25px -5px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        transform: translateY(-1px);
+    }
+
+    .product-card:hover .gnc-reward-pill::before {
+        opacity: 1;
+    }
+
+    .filter-checkbox {
+        position: relative;
+        padding-left: 32px;
+        cursor: pointer;
+        user-select: none;
+        transition: color 0.3s ease;
+    }
+
+    .filter-checkbox input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+    }
+
+    .filter-checkmark {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 20px;
+        width: 20px;
+        background: #FFFFFF;
+        border: 2px solid #E2E8F0;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .filter-checkbox:hover .filter-checkmark {
+        border-color: #0EA5E9;
+    }
+
+    .filter-checkbox input:checked~.filter-checkmark {
+        background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+        border-color: #0EA5E9;
+    }
+
+    .filter-checkmark::after {
+        content: '';
+        position: absolute;
+        display: none;
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+    .filter-checkbox input:checked~.filter-checkmark::after {
+        display: block;
+    }
+
+    .load-more-btn {
+        position: relative;
+        overflow: hidden;
+        background: transparent;
+        border: 2px solid #E2E8F0;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .load-more-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+        transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        z-index: 0;
+    }
+
+    .load-more-btn:hover::before {
+        width: 100%;
+    }
+
+    .load-more-btn:hover {
+        border-color: #0EA5E9;
+        color: white;
+    }
+
+    .load-more-btn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .filter-bar-shadow {
+        box-shadow: 0 4px 30px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    .sort-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 16px;
+    }
+
+    .quick-view-overlay {
+        background: rgba(0, 0, 0, 0);
+        transition: all 0.4s ease;
+    }
+
+    .product-card:hover .quick-view-overlay {
+        background: rgba(0, 0, 0, 0.02);
+    }
+
+    .quick-view-btn {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .product-card:hover .quick-view-btn {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .filter-drawer {
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .filter-drawer.open {
+        transform: translateX(0);
+    }
+
+    .filter-overlay {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .filter-overlay.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .breadcrumb-sep {
+        color: #CBD5E1;
+    }
+
+    .active-filter-tag {
+        background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+        border: 1px solid rgba(14, 165, 233, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .active-filter-tag:hover {
+        border-color: rgba(14, 165, 233, 0.4);
+        box-shadow: 0 2px 10px -3px rgba(14, 165, 233, 0.2);
+    }
+
+    .wishlist-btn svg {
+        transition: all 0.3s ease;
+    }
+
+    .wishlist-btn:hover svg {
+        transform: scale(1.15);
+        color: #F43F5E;
+    }
+
+    .wishlist-btn.active svg {
+        fill: #F43F5E;
+        color: #F43F5E;
+    }
+</style>
+
+<main class="pb-24 bg-white">
+
+    <!-- Breadcrumb -->
+    <div class="border-b border-slate-100">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-4">
+            <nav class="flex items-center gap-2 text-sm">
+                <a href="<?php echo home_url(); ?>"
+                    class="text-gw-slate-light hover:text-gw-sky transition-colors">Home</a>
+                <span class="breadcrumb-sep">/</span>
+                <span class="text-slate-900 font-medium">Shop</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="max-w-[1400px] mx-auto px-6 lg:px-12 pt-12 pb-8 lg:pt-16 lg:pb-12">
+        <div class="max-w-2xl">
+            <h1 class="font-display text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight mb-4">
+                The Collection
+            </h1>
+            <p class="text-lg text-gw-slate-light leading-relaxed">
+                Curated treasures with purpose. Each piece carries a story — and the power to create new ones.
+            </p>
+        </div>
+    </header>
+
+    <!-- Sticky Filter Bar -->
+    <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md filter-bar-shadow">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="flex items-center justify-between py-4 border-b border-slate-100">
+
+                <!-- Left: Filter Toggle & Active Filters -->
+                <div class="flex items-center gap-4">
+                    <!-- Mobile Filter Button -->
+                    <button id="filter-toggle"
+                        class="lg:hidden flex items-center gap-2 px-4 py-2.5 border border-slate-200 rounded-xl text-slate-700 hover:border-gw-sky hover:text-gw-sky transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                        </svg>
+                        <span class="font-medium">Filters</span>
+                    </button>
+
+                    <span class="hidden sm:inline text-sm text-gw-slate-light">
+                        Showing <span class="font-medium text-slate-700"><?php echo wc_get_loop_prop('total'); ?></span>
+                        pieces
+                    </span>
+
+                    <div class="hidden lg:flex items-center gap-2 ml-4">
+                        <span
+                            class="active-filter-tag inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm">
+                            <span class="text-gw-sky font-medium">Bags</span>
+                            <button class="text-gw-slate-light hover:text-slate-700 transition-colors"><svg
+                                    class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg></button>
+                        </span>
+                        <span
+                            class="active-filter-tag inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm">
+                            <span class="text-gw-sky font-medium">Vintage</span>
+                            <button class="text-gw-slate-light hover:text-slate-700 transition-colors"><svg
+                                    class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12" />
+                                </svg></button>
+                        </span>
+                        <button class="text-sm text-gw-slate-light hover:text-gw-sky transition-colors ml-1">Clear
+                            all</button>
+                    </div>
+                </div>
+
+                <!-- Right: Sort -->
+                <div class="flex items-center gap-3">
+                    <label class="hidden sm:inline text-sm text-gw-slate-light">Sort by</label>
+                    <form class="woocommerce-ordering" method="get">
+                        <select name="orderby"
+                            class="sort-select px-4 py-2.5 pr-10 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 bg-white hover:border-gw-sky focus:border-gw-sky focus:ring-0 focus:outline-none transition-colors cursor-pointer"
+                            onchange="this.form.submit()">
+                            <option value="date" <?php selected(get_option('woocommerce_default_catalog_orderby'), 'date'); ?>>Newest Arrivals</option>
+                            <option value="price" <?php selected(get_option('woocommerce_default_catalog_orderby'), 'price'); ?>>Price: Low to High</option>
+                            <option value="price-desc" <?php selected(get_option('woocommerce_default_catalog_orderby'), 'price-desc'); ?>>Price: High to Low</option>
+                            <option value="popularity" <?php selected(get_option('woocommerce_default_catalog_orderby'), 'popularity'); ?>>Popularity</option>
+                        </select>
+                        <?php wc_query_string_form_fields(null, array('orderby', 'submit', 'paged', 'product-page')); ?>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-12 pt-10 lg:pt-14">
+        <div class="flex gap-12 lg:gap-16">
+
+            <!-- SIDEBAR FILTERS (Desktop) -->
+            <aside class="hidden lg:block w-64 flex-shrink-0">
+                <div class="sticky top-32">
+
+                    <!-- Categories -->
+                    <div class="mb-10">
+                        <h3 class="font-display text-sm font-semibold text-slate-900 uppercase tracking-wider mb-5">
+                            Category</h3>
+                        <div class="space-y-4">
+                            <?php
+                            $categories = get_terms(['taxonomy' => 'product_cat', 'hide_empty' => true]);
+                            foreach ($categories as $cat): ?>
+                                <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                    <input type="checkbox" <?php if (is_product_category($cat->slug))
+                                        echo 'checked'; ?>>
+                                    <span class="filter-checkmark"></span>
+                                    <?php echo $cat->name; ?>
+                                    <span class="text-gw-slate-light text-sm ml-1">(<?php echo $cat->count; ?>)</span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <!-- Condition -->
+                    <div class="mb-10">
+                        <h3 class="font-display text-sm font-semibold text-slate-900 uppercase tracking-wider mb-5">
+                            Condition</h3>
+                        <div class="space-y-4">
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox" checked> <span class="filter-checkmark"></span> Vintage <span
+                                    class="text-gw-slate-light text-sm ml-1">(67)</span>
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox"> <span class="filter-checkmark"></span> Pre-Owned <span
+                                    class="text-gw-slate-light text-sm ml-1">(54)</span>
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox"> <span class="filter-checkmark"></span> Like New <span
+                                    class="text-gw-slate-light text-sm ml-1">(23)</span>
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox"> <span class="filter-checkmark"></span> Rare <span
+                                    class="text-gw-slate-light text-sm ml-1">(12)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="mb-10">
+                        <h3 class="font-display text-sm font-semibold text-slate-900 uppercase tracking-wider mb-5">
+                            Price Range
+                        </h3>
+                        <div class="space-y-4">
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                Under ₺5,000
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                ₺5,000 - ₺15,000
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                ₺15,000 - ₺50,000
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                Over ₺50,000
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="mb-10">
+                        <h3 class="font-display text-sm font-semibold text-slate-900 uppercase tracking-wider mb-5">
+                            Brand
+                        </h3>
+                        <div class="space-y-4">
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                Chanel
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                Hermès
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                Louis Vuitton
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                Rolex
+                            </label>
+                            <label class="filter-checkbox block text-slate-600 hover:text-slate-900">
+                                <input type="checkbox">
+                                <span class="filter-checkmark"></span>
+                                Cartier
+                            </label>
+                        </div>
+                        <button class="mt-4 text-sm text-gw-sky hover:text-gw-sky-dark font-medium transition-colors">
+                            + Show more brands
+                        </button>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- PRODUCT GRID -->
+            <div class="flex-1 min-w-0">
+
+                <?php if (have_posts()): ?>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+
+                        <?php while (have_posts()):
+                            the_post();
+                            global $product;
+                            $price = $product->get_price();
+                            // Assume 1 GNC = 3500 TL (approx per HTML calc)
+                            $gnc_earned = ($price > 0) ? number_format($price / 3500, 1) : 0;
+                            ?>
+
+                            <!-- Product Card -->
+                            <article class="product-card group">
+                                <div class="product-shadow"></div>
+
+                                <!-- Image -->
+                                <a href="<?php the_permalink(); ?>"
+                                    class="block product-image-container aspect-[3/4] rounded-2xl mb-5 relative">
+                                    <!-- Badge -->
+                                    <div class="absolute top-4 left-4 z-10">
+                                        <span
+                                            class="glass-badge px-3 py-1.5 rounded-full text-xs font-medium text-slate-700 tracking-wide">
+                                            <?php echo $product->get_category_ids() ? 'Verified' : 'New'; ?>
+                                        </span>
+                                    </div>
+
+                                    <!-- Wishlist -->
+                                    <button
+                                        class="wishlist-btn absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-sm hover:shadow-md transition-all">
+                                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                        </svg>
+                                    </button>
+
+                                    <?php
+                                    if (has_post_thumbnail()) {
+                                        the_post_thumbnail('large', ['class' => 'product-image rounded-2xl']);
+                                    } else {
+                                        // Use unsplash placeholders from the shop HTML for consistency if no image
+                                        echo '<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&h=800&fit=crop" class="product-image rounded-2xl" alt="Placeholder">';
+                                    }
+                                    ?>
+
+                                    <div
+                                        class="quick-view-overlay absolute inset-0 rounded-2xl flex items-end justify-center pb-6">
+                                        <button
+                                            class="quick-view-btn px-6 py-3 bg-white/95 backdrop-blur-sm rounded-xl text-sm font-medium text-slate-800 shadow-lg hover:bg-white transition-colors">Quick
+                                            View</button>
+                                    </div>
+                                </a>
+
+                                <!-- Info -->
+                                <div class="px-5 pb-6 pt-2">
+                                    <p class="text-xs font-medium text-gw-slate-light uppercase tracking-wider mb-1.5">
+                                        <?php
+                                        // Hardcode brand names if categories are simple
+                                        $cats = get_the_terms(get_the_ID(), 'product_cat');
+                                        if ($cats && !is_wp_error($cats)) {
+                                            echo $cats[0]->name;
+                                        } else {
+                                            echo 'Collection';
+                                        }
+                                        ?>
+                                    </p>
+                                    <h3 class="font-display text-lg font-medium text-slate-900 mb-3 leading-snug">
+                                        <a href="<?php the_permalink(); ?>"
+                                            class="hover:text-gw-sky transition-colors"><?php the_title(); ?></a>
+                                    </h3>
+
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-display text-xl font-semibold text-slate-900">
+                                            <?php echo $product->get_price_html(); ?>
+                                        </span>
+
+                                        <div class="gnc-reward-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full">
+                                            <svg class="w-4 h-4 text-gw-gold" viewBox="0 0 24 24" fill="currentColor">
+                                                <path
+                                                    d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                                            </svg>
+                                            <span
+                                                class="font-display font-semibold text-sm text-gw-gold-dark">+<?php echo $gnc_earned; ?>
+                                                GNC</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        <?php endwhile; ?>
+                    </div>
+
+                    <!-- Pagination (Load More Button Style) -->
+                    <div class="mt-16 text-center">
+                        <?php
+                        // If standard pagination, style it. If load more, we simulate it.
+                        // For now using standard WP pagination but styled minimally
+                        the_posts_pagination(array(
+                            'prev_text' => '←',
+                            'next_text' => '→',
+                            'class' => 'inline-flex items-center gap-2'
+                        ));
+                        ?>
+                    </div>
+                    <!-- Load More Button (Visual Mockup for Design Fidelity) -->
+                    <div class="flex justify-center mt-12 pb-12">
+                        <button class="load-more-btn px-8 py-3 rounded-xl text-slate-600 font-medium">
+                            <span>View All Collection</span>
+                        </button>
+                    </div>
+
+                <?php else: ?>
+                    <p class="text-center text-xl text-gray-500 py-20">No products found.</p>
+                <?php endif; ?>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<?php get_footer(); ?>

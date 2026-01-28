@@ -26,13 +26,14 @@
 // a helper function to lookup "env_FILE", "env", then fallback
 if (!function_exists('getenv_docker')) {
 	// https://github.com/docker-library/wordpress/issues/588 (WP-CLI will load this file 2x)
-	function getenv_docker($env, $default)
-	{
+	function getenv_docker($env, $default) {
 		if ($fileEnv = getenv($env . '_FILE')) {
 			return rtrim(file_get_contents($fileEnv), "\r\n");
-		} else if (($val = getenv($env)) !== false) {
+		}
+		else if (($val = getenv($env)) !== false) {
 			return $val;
-		} else {
+		}
+		else {
 			return $default;
 		}
 	}
@@ -40,13 +41,13 @@ if (!function_exists('getenv_docker')) {
 
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define('DB_NAME', getenv_docker('WORDPRESS_DB_NAME', 'wordpress'));
+define( 'DB_NAME', getenv_docker('WORDPRESS_DB_NAME', 'wordpress') );
 
 /** Database username */
-define('DB_USER', getenv_docker('WORDPRESS_DB_USER', 'example username'));
+define( 'DB_USER', getenv_docker('WORDPRESS_DB_USER', 'example username') );
 
 /** Database password */
-define('DB_PASSWORD', getenv_docker('WORDPRESS_DB_PASSWORD', 'example password'));
+define( 'DB_PASSWORD', getenv_docker('WORDPRESS_DB_PASSWORD', 'example password') );
 
 /**
  * Docker image fallback values above are sourced from the official WordPress installation wizard:
@@ -55,13 +56,13 @@ define('DB_PASSWORD', getenv_docker('WORDPRESS_DB_PASSWORD', 'example password')
  */
 
 /** Database hostname */
-define('DB_HOST', getenv_docker('WORDPRESS_DB_HOST', 'mysql'));
+define( 'DB_HOST', getenv_docker('WORDPRESS_DB_HOST', 'mysql') );
 
 /** Database charset to use in creating database tables. */
-define('DB_CHARSET', getenv_docker('WORDPRESS_DB_CHARSET', 'utf8mb4'));
+define( 'DB_CHARSET', getenv_docker('WORDPRESS_DB_CHARSET', 'utf8mb4') );
 
 /** The database collate type. Don't change this if in doubt. */
-define('DB_COLLATE', getenv_docker('WORDPRESS_DB_COLLATE', ''));
+define( 'DB_COLLATE', getenv_docker('WORDPRESS_DB_COLLATE', '') );
 
 /**#@+
  * Authentication unique keys and salts.
@@ -74,14 +75,14 @@ define('DB_COLLATE', getenv_docker('WORDPRESS_DB_COLLATE', ''));
  *
  * @since 2.6.0
  */
-define('AUTH_KEY', getenv_docker('WORDPRESS_AUTH_KEY', '9eedfaf2cb34fbbe3f5e69979e039251b958dd21'));
-define('SECURE_AUTH_KEY', getenv_docker('WORDPRESS_SECURE_AUTH_KEY', 'c84353fac87a67e29ff7e9ba6e6e401c19c14860'));
-define('LOGGED_IN_KEY', getenv_docker('WORDPRESS_LOGGED_IN_KEY', '50f126d59be4ff674101eb47878804c51271a87d'));
-define('NONCE_KEY', getenv_docker('WORDPRESS_NONCE_KEY', '2be8f73ebdd74374c0141858257012c3192c20b4'));
-define('AUTH_SALT', getenv_docker('WORDPRESS_AUTH_SALT', '298af0268275c51908d5709cc73cb460483aa864'));
-define('SECURE_AUTH_SALT', getenv_docker('WORDPRESS_SECURE_AUTH_SALT', '209a8890c1fa40ada891f29b477d29d30b5a281a'));
-define('LOGGED_IN_SALT', getenv_docker('WORDPRESS_LOGGED_IN_SALT', '7e82470bc31a65eb9b83b858cf9c3590e820b102'));
-define('NONCE_SALT', getenv_docker('WORDPRESS_NONCE_SALT', '27795e9af15c9267ee53a4d5f2c80a63fd767e14'));
+define( 'AUTH_KEY',         getenv_docker('WORDPRESS_AUTH_KEY',         'fdd38481fff4a0598f63022d0a31cd752ffcc0c7') );
+define( 'SECURE_AUTH_KEY',  getenv_docker('WORDPRESS_SECURE_AUTH_KEY',  'ddd416b76cf24a1aca45f11ab30daeb0725ec438') );
+define( 'LOGGED_IN_KEY',    getenv_docker('WORDPRESS_LOGGED_IN_KEY',    'bfe966250ab331c7c3b92b1167a62043e60bb0ba') );
+define( 'NONCE_KEY',        getenv_docker('WORDPRESS_NONCE_KEY',        '3e148a8c7ffc6011bd4e63b4cb3dd2a6e49465af') );
+define( 'AUTH_SALT',        getenv_docker('WORDPRESS_AUTH_SALT',        '207035526452a40089a88858e6cbb5241744e11d') );
+define( 'SECURE_AUTH_SALT', getenv_docker('WORDPRESS_SECURE_AUTH_SALT', '7fcca58590809caad4baba127458a46e5188bffc') );
+define( 'LOGGED_IN_SALT',   getenv_docker('WORDPRESS_LOGGED_IN_SALT',   '52ae7bb1061f9040b795860ca600a1a4b5018add') );
+define( 'NONCE_SALT',       getenv_docker('WORDPRESS_NONCE_SALT',       'e3918d75e20739a391fb205f89c931fea401a33c') );
 // (See also https://wordpress.stackexchange.com/a/152905/199287)
 
 /**#@-*/
@@ -112,12 +113,10 @@ $table_prefix = getenv_docker('WORDPRESS_TABLE_PREFIX', 'wp_');
  *
  * @link https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/
  */
-define('WP_DEBUG', true);
-define('WP_DEBUG_LOG', true);
-define('WP_DEBUG_DISPLAY', true);
+define( 'WP_DEBUG', !!getenv_docker('WORDPRESS_DEBUG', '') );
+define( 'FS_METHOD', 'direct' );
 
 /* Add any custom values between this line and the "stop editing" line. */
-define('FS_METHOD', 'direct');
 
 // If we're behind a proxy server and using HTTPS, we need to alert WordPress of that fact
 // see also https://wordpress.org/support/article/administration-over-ssl/#using-a-reverse-proxy
@@ -127,14 +126,14 @@ if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strpos($_SERVER['HTTP_X_FORWARD
 // (we include this by default because reverse proxying is extremely common in container environments)
 
 if ($configExtra = getenv_docker('WORDPRESS_CONFIG_EXTRA', '')) {
-	eval ($configExtra);
+	eval($configExtra);
 }
 
 /* That's all, stop editing! Happy publishing. */
 
 /** Absolute path to the WordPress directory. */
-if (!defined('ABSPATH')) {
-	define('ABSPATH', __DIR__ . '/');
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/' );
 }
 
 /** Sets up WordPress vars and included files. */

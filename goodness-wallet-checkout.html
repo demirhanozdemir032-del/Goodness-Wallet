@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | GoodnessWallet</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gw': {
+                            'sky': '#0EA5E9',
+                            'sky-light': '#38BDF8',
+                            'sky-dark': '#0284C7',
+                            'ocean': '#0369A1',
+                            'teal': '#14B8A6',
+                            'teal-light': '#5EEAD4',
+                            'sage': '#10B981',
+                            'cloud': '#F0F9FF',
+                            'mist': '#E0F2FE',
+                            'frost': '#F8FAFC',
+                            'slate': '#475569',
+                            'slate-light': '#64748B',
+                            'slate-dark': '#334155',
+                            'gold': '#F59E0B',
+                            'gold-light': '#FCD34D',
+                            'gold-dark': '#D97706',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Outfit', 'sans-serif'],
+                        'body': ['DM Sans', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #334155;
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* ==========================================
+           FORM INPUTS
+           ========================================== */
+        .form-input {
+            height: 56px;
+            background: white;
+            border: 2px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:hover {
+            border-color: #CBD5E1;
+        }
+        
+        .form-input:focus {
+            border-color: #0EA5E9;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+            outline: none;
+        }
+        
+        .form-input::placeholder {
+            color: #94A3B8;
+        }
+        
+        /* Floating label */
+        .form-group {
+            position: relative;
+        }
+        
+        .form-label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            background: transparent;
+            padding: 0 4px;
+            font-size: 15px;
+        }
+        
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: 0;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: #0EA5E9;
+            background: white;
+        }
+        
+        /* Select styling */
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+        
+        /* ==========================================
+           PAYMENT METHOD CARDS
+           ========================================== */
+        .payment-card {
+            border: 2px solid #E2E8F0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .payment-card:hover {
+            border-color: #CBD5E1;
+        }
+        
+        .payment-card.selected {
+            border-color: #0EA5E9;
+            background: rgba(14, 165, 233, 0.02);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.08);
+        }
+        
+        .payment-card.selected .payment-radio {
+            border-color: #0EA5E9;
+            background: #0EA5E9;
+        }
+        
+        .payment-card.selected .payment-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .payment-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #CBD5E1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        
+        /* ==========================================
+           CREDIT CARD FORM
+           ========================================== */
+        .cc-form {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .cc-form.expanded {
+            max-height: 400px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+        
+        .cc-visual {
+            background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cc-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+        
+        .cc-input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-family: 'Outfit', monospace;
+            letter-spacing: 0.1em;
+        }
+        
+        .cc-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .cc-input:focus {
+            border-color: rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.15);
+            outline: none;
+        }
+        
+        /* ==========================================
+           SUBMIT BUTTON
+           ========================================== */
+        .btn-submit {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.4);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* ==========================================
+           MOBILE SUMMARY TOGGLE
+           ========================================== -->
+        .summary-toggle {
+            transition: all 0.3s ease;
+        }
+        
+        .summary-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        
+        .summary-content.expanded {
+            max-height: 1000px;
+        }
+        
+        .summary-toggle.expanded .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* ==========================================
+           BREADCRUMB
+           ========================================== -->
+        .breadcrumb-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            transition: all 0.3s ease;
+        }
+        
+        .breadcrumb-dot.active {
+            background: #0EA5E9;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+        }
+        
+        .breadcrumb-dot.completed {
+            background: #14B8A6;
+        }
+        
+        /* ==========================================
+           ANIMATIONS
+           ========================================== -->
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        
+        /* Price tabular */
+        .price {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+
+    <!-- ==========================================
+         ENCLOSED HEADER (Minimal)
+         ========================================== -->
+    <header class="bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-5">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-gw-sky to-gw-teal rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-semibold text-slate-900 hidden sm:block">GoodnessWallet</span>
+                </a>
+                
+                <!-- Secure Badge -->
+                <div class="flex items-center gap-2 text-gw-slate-light">
+                    <svg class="w-5 h-5 text-gw-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                    <span class="text-sm font-medium">Secure Checkout</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MOBILE ORDER SUMMARY TOGGLE
+         ========================================== -->
+    <div class="lg:hidden bg-slate-50 border-b border-slate-100">
+        <button 
+            class="summary-toggle w-full px-6 py-4 flex items-center justify-between"
+            onclick="toggleMobileSummary()"
+            id="summary-toggle"
+        >
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-gw-slate-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <span class="font-medium text-slate-900">Show order summary</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="font-display font-bold text-slate-900 price">₺795,000</span>
+                <svg class="toggle-icon w-5 h-5 text-gw-slate-light transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </div>
+        </button>
+        
+        <!-- Mobile Summary Content -->
+        <div class="summary-content px-6 pb-6" id="mobile-summary">
+            <div class="space-y-4 pt-4 border-t border-slate-200">
+                <!-- Product 1 -->
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-white rounded-xl overflow-hidden border border-slate-200">
+                            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=100&h=100&fit=crop" alt="Chanel Bag" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-gw-slate text-white text-xs rounded-full flex items-center justify-center">1</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-slate-900 text-sm truncate">Chanel Classic Flap 1980s</p>
+                        <p class="text-xs text-gw-slate-light">Vintage</p>
+                    </div>
+                    <p class="font-display font-semibold text-slate-900 price">₺142,000</p>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-white rounded-xl overflow-hidden border border-slate-200">
+                            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=100&h=100&fit=crop" alt="Rolex Watch" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-gw-slate text-white text-xs rounded-full flex items-center justify-center">1</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-slate-900 text-sm truncate">Rolex Submariner 1968</p>
+                        <p class="text-xs text-gw-slate-light">Collector's</p>
+                    </div>
+                    <p class="font-display font-semibold text-slate-900 price">₺485,000</p>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-white rounded-xl overflow-hidden border border-slate-200">
+                            <img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=100&h=100&fit=crop" alt="Cartier Bracelet" class="w-full h-full object-cover">
+                        </div>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-gw-slate text-white text-xs rounded-full flex items-center justify-center">1</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-slate-900 text-sm truncate">Cartier Love Bracelet</p>
+                        <p class="text-xs text-gw-slate-light">18K Gold</p>
+                    </div>
+                    <p class="font-display font-semibold text-slate-900 price">₺168,000</p>
+                </div>
+                
+                <!-- Totals -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gw-slate-light">Subtotal</span>
+                        <span class="text-slate-900 price">₺795,000</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gw-slate-light">Shipping</span>
+                        <span class="text-gw-teal">Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN CHECKOUT CONTENT
+         ========================================== -->
+    <main class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row min-h-[calc(100vh-73px)]">
+            
+            <!-- ==========================================
+                 LEFT COLUMN: USER'S JOURNEY (60%)
+                 ========================================== -->
+            <div class="lg:w-[58%] xl:w-[55%] px-6 lg:px-12 xl:px-16 py-10 lg:py-12">
+                
+                <!-- Breadcrumb -->
+                <div class="flex items-center gap-4 mb-10 fade-up">
+                    <div class="flex items-center gap-2">
+                        <span class="breadcrumb-dot completed"></span>
+                        <span class="text-sm text-gw-slate-light">Cart</span>
+                    </div>
+                    <div class="w-8 h-px bg-slate-200"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="breadcrumb-dot active"></span>
+                        <span class="text-sm font-medium text-slate-900">Information</span>
+                    </div>
+                    <div class="w-8 h-px bg-slate-200"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="breadcrumb-dot"></span>
+                        <span class="text-sm text-gw-slate-light">Payment</span>
+                    </div>
+                </div>
+                
+                <form id="checkout-form">
+                    
+                    <!-- SECTION 1: Contact Information -->
+                    <section class="mb-12 fade-up delay-100">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="font-display text-xl font-semibold text-slate-900">Contact Information</h2>
+                            <a href="#" class="text-sm text-gw-sky hover:text-gw-sky-dark transition-colors">
+                                Already have an account? <span class="font-medium">Log in</span>
+                            </a>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input 
+                                type="email" 
+                                id="email"
+                                class="form-input w-full px-4 rounded-xl text-slate-900"
+                                placeholder=" "
+                                required
+                            >
+                            <label for="email" class="form-label">Email address</label>
+                        </div>
+                        
+                        <label class="flex items-center gap-3 mt-4 cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 rounded border-slate-300 text-gw-sky focus:ring-gw-sky/20">
+                            <span class="text-sm text-gw-slate-light">Email me with news and offers</span>
+                        </label>
+                    </section>
+                    
+                    <!-- SECTION 2: Shipping Details -->
+                    <section class="mb-12 fade-up delay-200">
+                        <h2 class="font-display text-xl font-semibold text-slate-900 mb-6">Shipping Address</h2>
+                        
+                        <div class="space-y-4">
+                            <!-- Country -->
+                            <div class="form-group">
+                                <select 
+                                    id="country"
+                                    class="form-input form-select w-full px-4 rounded-xl text-slate-900"
+                                    required
+                                >
+                                    <option value="TR" selected>Turkey</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Name row -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <input 
+                                        type="text" 
+                                        id="firstName"
+                                        class="form-input w-full px-4 rounded-xl text-slate-900"
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="firstName" class="form-label">First name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input 
+                                        type="text" 
+                                        id="lastName"
+                                        class="form-input w-full px-4 rounded-xl text-slate-900"
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="lastName" class="form-label">Last name</label>
+                                </div>
+                            </div>
+                            
+                            <!-- Address -->
+                            <div class="form-group">
+                                <input 
+                                    type="text" 
+                                    id="address"
+                                    class="form-input w-full px-4 rounded-xl text-slate-900"
+                                    placeholder=" "
+                                    required
+                                >
+                                <label for="address" class="form-label">Address</label>
+                            </div>
+                            
+                            <!-- Apartment -->
+                            <div class="form-group">
+                                <input 
+                                    type="text" 
+                                    id="apartment"
+                                    class="form-input w-full px-4 rounded-xl text-slate-900"
+                                    placeholder=" "
+                                >
+                                <label for="apartment" class="form-label">Apartment, suite, etc. (optional)</label>
+                            </div>
+                            
+                            <!-- City row -->
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="form-group">
+                                    <input 
+                                        type="text" 
+                                        id="city"
+                                        class="form-input w-full px-4 rounded-xl text-slate-900"
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="city" class="form-label">City</label>
+                                </div>
+                                <div class="form-group">
+                                    <select 
+                                        id="state"
+                                        class="form-input form-select w-full px-4 rounded-xl text-slate-900"
+                                        required
+                                    >
+                                        <option value="">Province</option>
+                                        <option value="IST">Istanbul</option>
+                                        <option value="ANK">Ankara</option>
+                                        <option value="IZM">Izmir</option>
+                                        <option value="ANT">Antalya</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <input 
+                                        type="text" 
+                                        id="zip"
+                                        class="form-input w-full px-4 rounded-xl text-slate-900"
+                                        placeholder=" "
+                                        required
+                                    >
+                                    <label for="zip" class="form-label">Postal code</label>
+                                </div>
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <input 
+                                    type="tel" 
+                                    id="phone"
+                                    class="form-input w-full px-4 rounded-xl text-slate-900"
+                                    placeholder=" "
+                                    required
+                                >
+                                <label for="phone" class="form-label">Phone</label>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- SECTION 3: Payment Method -->
+                    <section class="mb-12 fade-up delay-300">
+                        <h2 class="font-display text-xl font-semibold text-slate-900 mb-6">Payment Method</h2>
+                        
+                        <div class="space-y-4">
+                            
+                            <!-- Payment Card 1: Credit Card -->
+                            <div 
+                                class="payment-card selected rounded-2xl p-5 cursor-pointer"
+                                onclick="selectPayment('credit-card')"
+                                id="payment-credit-card"
+                            >
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-4">
+                                        <div class="payment-radio"></div>
+                                        <span class="font-medium text-slate-900">Credit Card</span>
+                                    </div>
+                                    <!-- Card icons -->
+                                    <div class="flex items-center gap-2">
+                                        <svg class="h-8" viewBox="0 0 50 35" fill="none">
+                                            <rect width="50" height="35" rx="4" fill="#1A1F71"/>
+                                            <path d="M19.5 23.5L22 11.5H25.5L23 23.5H19.5Z" fill="white"/>
+                                            <path d="M33.5 11.75C32.75 11.5 31.5 11.25 30 11.25C26.5 11.25 24 13 24 15.5C24 17.25 25.5 18.25 26.75 18.85C28 19.45 28.5 19.85 28.5 20.45C28.5 21.35 27.5 21.75 26.5 21.75C25 21.75 24.25 21.5 23 21L22.5 20.75L22 23.75C23 24.15 24.75 24.5 26.5 24.5C30.25 24.5 32.75 22.75 32.75 20C32.75 18.65 31.9 17.6 30 16.75C28.9 16.2 28.2 15.85 28.2 15.2C28.2 14.65 28.8 14.05 30.1 14.05C31.2 14.05 32 14.25 32.6 14.5L32.9 14.65L33.5 11.75Z" fill="white"/>
+                                            <path d="M39.5 11.5H37C36.2 11.5 35.6 11.75 35.3 12.6L30 23.5H33.75L34.5 21.25H39L39.5 23.5H43L39.5 11.5ZM35.5 18.5L37.25 13.75L38.25 18.5H35.5Z" fill="white"/>
+                                            <path d="M17.5 11.5L14 20L13.6 18C13 16.25 11.5 14.25 9.5 13L12.75 23.5H16.5L21.5 11.5H17.5Z" fill="white"/>
+                                            <path d="M11 11.5H5.25L5.2 11.8C9.5 12.85 12.4 15.6 13.6 18L12.35 12.6C12.15 11.8 11.5 11.55 11 11.5Z" fill="#F9A51A"/>
+                                        </svg>
+                                        <svg class="h-8" viewBox="0 0 50 35" fill="none">
+                                            <rect width="50" height="35" rx="4" fill="#F5F5F5"/>
+                                            <circle cx="20" cy="17.5" r="10" fill="#EA001B"/>
+                                            <circle cx="30" cy="17.5" r="10" fill="#F79F1A"/>
+                                            <path d="M25 10.5C27.25 12.25 28.75 14.75 28.75 17.5C28.75 20.25 27.25 22.75 25 24.5C22.75 22.75 21.25 20.25 21.25 17.5C21.25 14.75 22.75 12.25 25 10.5Z" fill="#FF5F01"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                
+                                <!-- Credit Card Form (slides down when selected) -->
+                                <div class="cc-form expanded" id="cc-form">
+                                    <div class="cc-visual">
+                                        <!-- Card chip and brand -->
+                                        <div class="flex items-center justify-between mb-6">
+                                            <div class="w-10 h-7 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-md"></div>
+                                            <svg class="h-6 text-white/60" viewBox="0 0 50 16" fill="currentColor">
+                                                <circle cx="8" cy="8" r="8"/>
+                                                <circle cx="18" cy="8" r="8"/>
+                                            </svg>
+                                        </div>
+                                        
+                                        <!-- Card number -->
+                                        <div class="mb-4">
+                                            <input 
+                                                type="text" 
+                                                class="cc-input w-full px-4 py-3 rounded-lg text-lg"
+                                                placeholder="1234 5678 9012 3456"
+                                                maxlength="19"
+                                            >
+                                        </div>
+                                        
+                                        <!-- Name and expiry row -->
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="text-xs text-white/40 uppercase tracking-wider mb-1 block">Cardholder</label>
+                                                <input 
+                                                    type="text" 
+                                                    class="cc-input w-full px-3 py-2 rounded-lg text-sm uppercase"
+                                                    placeholder="YOUR NAME"
+                                                >
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <label class="text-xs text-white/40 uppercase tracking-wider mb-1 block">Expiry</label>
+                                                    <input 
+                                                        type="text" 
+                                                        class="cc-input w-full px-3 py-2 rounded-lg text-sm text-center"
+                                                        placeholder="MM/YY"
+                                                        maxlength="5"
+                                                    >
+                                                </div>
+                                                <div>
+                                                    <label class="text-xs text-white/40 uppercase tracking-wider mb-1 block">CVC</label>
+                                                    <input 
+                                                        type="text" 
+                                                        class="cc-input w-full px-3 py-2 rounded-lg text-sm text-center"
+                                                        placeholder="•••"
+                                                        maxlength="4"
+                                                    >
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Card 2: Digital Wallets -->
+                            <div 
+                                class="payment-card rounded-2xl p-5 cursor-pointer"
+                                onclick="selectPayment('digital-wallet')"
+                                id="payment-digital-wallet"
+                            >
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-4">
+                                        <div class="payment-radio"></div>
+                                        <span class="font-medium text-slate-900">Digital Wallet</span>
+                                    </div>
+                                    <!-- Wallet icons -->
+                                    <div class="flex items-center gap-2">
+                                        <!-- Apple Pay -->
+                                        <div class="h-8 px-3 bg-black rounded flex items-center justify-center">
+                                            <svg class="h-4" viewBox="0 0 50 21" fill="white">
+                                                <path d="M9.4 2.7c-.6.7-1.5 1.3-2.5 1.2-.1-1 .4-2 .9-2.7C8.4.5 9.5-.1 10.4 0c.1 1-.3 2-.9 2.7m.9 1.4c-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.7C2.5 4.2 1 5.3.4 6.9c-1.2 2.1-.3 5.2.9 6.9.6.9 1.3 1.8 2.2 1.8.9 0 1.2-.6 2.3-.6 1.1 0 1.4.6 2.4.6.9 0 1.6-.9 2.2-1.8.7-1 1-2 1-2.1-.1 0-1.9-.8-1.9-3 0-1.8 1.5-2.7 1.6-2.8-.9-1.3-2.3-1.4-2.8-1.4"/>
+                                                <path d="M18.8 1.2c2.8 0 4.8 2 4.8 4.8s-2 4.8-4.9 4.8h-3.1v5h-2.3V1.2h5.5zm-3.2 7.6h2.6c2 0 3.1-1.1 3.1-2.8s-1.1-2.8-3.1-2.8h-2.6v5.6z"/>
+                                                <path d="M24.5 12.1c0-1.9 1.4-3 4-3.2l3-.2v-.8c0-1.2-.8-1.9-2.1-1.9-1.2 0-2 .6-2.2 1.6h-2.1c.1-2 1.8-3.4 4.4-3.4 2.6 0 4.2 1.4 4.2 3.5v7.4h-2.1v-1.8h-.1c-.6 1.2-1.9 2-3.3 2-2.1 0-3.5-1.3-3.5-3.2zm7-.9v-.8l-2.7.2c-1.3.1-2 .6-2 1.5 0 .9.8 1.5 1.9 1.5 1.5 0 2.8-1 2.8-2.4z"/>
+                                                <path d="M36.1 19.8v-1.8c.2 0 .5.1.9.1 1.2 0 1.9-.5 2.3-1.8l.3-.8-3.9-10.7h2.4l2.7 8.6h.1l2.7-8.6h2.4l-4 11.1c-.9 2.6-2 3.4-4.2 3.4-.4 0-.7 0-.9-.1z"/>
+                                            </svg>
+                                        </div>
+                                        <!-- Google Pay -->
+                                        <div class="h-8 px-3 bg-white border border-slate-200 rounded flex items-center justify-center">
+                                            <svg class="h-4" viewBox="0 0 50 20" fill="none">
+                                                <path d="M23.5 10v5.8h-1.8V4.2h4.8c1.2 0 2.2.4 3 1.1.8.8 1.2 1.7 1.2 2.8s-.4 2-1.2 2.8c-.8.7-1.8 1.1-3 1.1h-3zm0-4.1v2.5h3c.7 0 1.2-.2 1.6-.6.4-.4.7-.9.7-1.5 0-.6-.2-1.1-.6-1.5-.4-.4-1-.6-1.7-.6h-3z" fill="#5F6368"/>
+                                                <path d="M35 8c1.3 0 2.4.4 3.1 1.1.8.7 1.2 1.7 1.2 3v3.7h-1.7v-.8h-.1c-.6 1-1.5 1.2-2.6 1.2-1 0-1.8-.3-2.4-.9-.6-.6-.9-1.3-.9-2.2 0-.9.3-1.7.9-2.2.6-.5 1.5-.8 2.5-.8 1 0 1.7.2 2.3.6v-.4c0-.6-.2-1.1-.6-1.5-.4-.4-.9-.6-1.6-.6-.9 0-1.6.4-2 1.1l-1.6-.9c.7-1.1 1.8-1.6 3.5-1.6zm-2.2 5.5c0 .4.2.8.5 1.1.3.3.8.4 1.2.4.7 0 1.3-.3 1.8-.8.5-.5.8-1.1.8-1.8-.5-.4-1.1-.6-2-.6-.7 0-1.2.2-1.6.5-.5.3-.7.7-.7 1.2z" fill="#5F6368"/>
+                                                <path d="M48 8.3l-6 13.8h-1.8l2.2-4.8-3.9-9h1.9l2.8 6.8h.1l2.7-6.8h2z" fill="#5F6368"/>
+                                                <path d="M16 9.5c0-.5 0-1-.1-1.4h-7.6v2.7h4.4c-.2 1-.7 1.9-1.5 2.4v2h2.4c1.4-1.3 2.2-3.2 2.4-5.7z" fill="#4285F4"/>
+                                                <path d="M8.3 16c2 0 3.7-.7 5-1.8l-2.4-1.9c-.7.5-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1H1.7v2c1.3 2.5 3.9 4.1 6.6 4.1z" fill="#34A853"/>
+                                                <path d="M4.1 9.9c-.3-.9-.3-1.9 0-2.8v-2H1.7C.6 7 .1 9 .1 10.5c0 1.5.5 3.5 1.6 4.4l2.4-2z" fill="#FBBC04"/>
+                                                <path d="M8.3 4c1.1 0 2 .4 2.8 1.1L13.3 3c-1.4-1.3-3.1-2-5-2C5.6 1 3 2.6 1.7 5.1l2.4 2c.6-1.8 2.3-3.1 4.2-3.1z" fill="#EA4335"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </section>
+                    
+                    <!-- Navigation -->
+                    <div class="flex items-center justify-between pt-6 border-t border-slate-100">
+                        <a href="#" class="inline-flex items-center gap-2 text-gw-sky hover:text-gw-sky-dark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                            <span class="font-medium">Return to cart</span>
+                        </a>
+                        
+                        <!-- Submit for desktop (hidden on mobile) -->
+                        <button type="submit" class="btn-submit hidden lg:flex items-center justify-center gap-3 px-10 py-4 rounded-xl text-white font-display font-semibold">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            <span>Pay ₺795,000</span>
+                        </button>
+                    </div>
+                    
+                </form>
+            </div>
+            
+            <!-- ==========================================
+                 RIGHT COLUMN: ORDER SUMMARY (40%)
+                 ========================================== -->
+            <div class="hidden lg:block lg:w-[42%] xl:w-[45%] bg-slate-50/80 border-l border-slate-100 px-10 xl:px-14 py-12">
+                
+                <!-- Product List -->
+                <div class="space-y-5 mb-8">
+                    
+                    <!-- Product 1 -->
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <div class="w-20 h-20 bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=160&h=160&fit=crop" alt="Chanel Bag" class="w-full h-full object-cover">
+                            </div>
+                            <span class="absolute -top-2 -right-2 w-6 h-6 bg-gw-slate text-white text-xs font-medium rounded-full flex items-center justify-center">1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-medium text-slate-900 truncate">Chanel Classic Flap 1980s</p>
+                            <p class="text-sm text-gw-slate-light">Vintage • Excellent</p>
+                        </div>
+                        <p class="font-display font-semibold text-slate-900 price">₺142,000</p>
+                    </div>
+                    
+                    <!-- Product 2 -->
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <div class="w-20 h-20 bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=160&h=160&fit=crop" alt="Rolex Watch" class="w-full h-full object-cover">
+                            </div>
+                            <span class="absolute -top-2 -right-2 w-6 h-6 bg-gw-slate text-white text-xs font-medium rounded-full flex items-center justify-center">1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-medium text-slate-900 truncate">Rolex Submariner 1968</p>
+                            <p class="text-sm text-gw-slate-light">Collector's Edition</p>
+                        </div>
+                        <p class="font-display font-semibold text-slate-900 price">₺485,000</p>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <div class="w-20 h-20 bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1603561596112-0a132b757442?w=160&h=160&fit=crop" alt="Cartier Bracelet" class="w-full h-full object-cover">
+                            </div>
+                            <span class="absolute -top-2 -right-2 w-6 h-6 bg-gw-slate text-white text-xs font-medium rounded-full flex items-center justify-center">1</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-medium text-slate-900 truncate">Cartier Love Bracelet</p>
+                            <p class="text-sm text-gw-slate-light">18K Gold • Like New</p>
+                        </div>
+                        <p class="font-display font-semibold text-slate-900 price">₺168,000</p>
+                    </div>
+                    
+                </div>
+                
+                <!-- Divider -->
+                <div class="h-px bg-slate-200 mb-6"></div>
+                
+                <!-- Promo Code -->
+                <div class="flex gap-3 mb-6">
+                    <div class="form-group flex-1">
+                        <input 
+                            type="text" 
+                            id="promo"
+                            class="form-input w-full px-4 rounded-xl text-slate-900 bg-white"
+                            placeholder=" "
+                        >
+                        <label for="promo" class="form-label">Discount code</label>
+                    </div>
+                    <button class="px-6 h-14 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium rounded-xl transition-colors">
+                        Apply
+                    </button>
+                </div>
+                
+                <!-- Divider -->
+                <div class="h-px bg-slate-200 mb-6"></div>
+                
+                <!-- Cost Breakdown -->
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center justify-between">
+                        <span class="text-gw-slate-light">Subtotal</span>
+                        <span class="font-medium text-slate-900 price">₺795,000</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gw-slate-light">Shipping</span>
+                        <span class="text-gw-teal font-medium">Free</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-gw-slate-light">Impact Generated</span>
+                        <span class="font-medium text-gw-gold-dark">+227 GNC</span>
+                    </div>
+                </div>
+                
+                <!-- Divider -->
+                <div class="h-px bg-slate-200 mb-6"></div>
+                
+                <!-- Total -->
+                <div class="flex items-center justify-between mb-8">
+                    <span class="font-display text-lg font-semibold text-slate-900">Total</span>
+                    <div class="text-right">
+                        <span class="font-display text-3xl font-bold text-slate-900 price">₺795,000</span>
+                        <p class="text-sm text-gw-slate-light">Including VAT</p>
+                    </div>
+                </div>
+                
+                <!-- Impact Nudge -->
+                <div class="bg-gradient-to-r from-gw-teal/10 to-gw-sky/10 border border-gw-teal/20 rounded-2xl p-5 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+                            <span class="text-2xl">🎉</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-slate-900 mb-1">You're Making a Difference!</p>
+                            <p class="text-sm text-gw-slate leading-relaxed">
+                                By completing this order, you are funding <span class="font-semibold text-gw-teal">2 days of education</span> and 
+                                <span class="font-semibold text-gw-teal">64 science kits</span> for students in need.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Badges -->
+                <div class="flex items-center justify-center gap-8 pt-6 border-t border-slate-200">
+                    <!-- SSL Badge -->
+                    <div class="flex items-center gap-2 text-gw-slate-light">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span class="text-xs">256-bit SSL</span>
+                    </div>
+                    <!-- Verified Badge -->
+                    <div class="flex items-center gap-2 text-gw-slate-light">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="text-xs">Verified NGO</span>
+                    </div>
+                    <!-- PCI Badge -->
+                    <div class="flex items-center gap-2 text-gw-slate-light">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        </svg>
+                        <span class="text-xs">PCI Compliant</span>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- ==========================================
+         MOBILE STICKY SUBMIT
+         ========================================== -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-4 shadow-lg">
+        <button type="submit" form="checkout-form" class="btn-submit w-full flex items-center justify-center gap-3 py-4 rounded-xl text-white font-display font-semibold">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span>Pay ₺795,000</span>
+        </button>
+    </div>
+
+    <!-- Add padding at bottom for mobile sticky button -->
+    <div class="lg:hidden h-24"></div>
+
+    <!-- JavaScript -->
+    <script>
+        // Intersection Observer for fade-up animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Payment method selection
+        function selectPayment(method) {
+            // Remove selected from all
+            document.querySelectorAll('.payment-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected to clicked
+            document.getElementById('payment-' + method).classList.add('selected');
+            
+            // Toggle CC form
+            const ccForm = document.getElementById('cc-form');
+            if (method === 'credit-card') {
+                ccForm.classList.add('expanded');
+            } else {
+                ccForm.classList.remove('expanded');
+            }
+        }
+        
+        // Mobile summary toggle
+        function toggleMobileSummary() {
+            const toggle = document.getElementById('summary-toggle');
+            const summary = document.getElementById('mobile-summary');
+            
+            toggle.classList.toggle('expanded');
+            summary.classList.toggle('expanded');
+            
+            // Update button text
+            const buttonText = toggle.querySelector('span:not(.price)');
+            if (summary.classList.contains('expanded')) {
+                buttonText.textContent = 'Hide order summary';
+            } else {
+                buttonText.textContent = 'Show order summary';
+            }
+        }
+        
+        // Format card number input
+        document.querySelector('.cc-visual input[maxlength="19"]')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+            let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formatted;
+        });
+        
+        // Format expiry input
+        document.querySelector('.cc-visual input[maxlength="5"]')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2);
+            }
+            e.target.value = value;
+        });
+        
+        // Form submission
+        document.getElementById('checkout-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Handle form submission
+            alert('Payment processing... (Demo)');
+        });
+    </script>
+
+</body>
+</html>

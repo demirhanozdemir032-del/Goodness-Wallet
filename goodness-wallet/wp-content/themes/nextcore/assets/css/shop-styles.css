@@ -1,0 +1,274 @@
+/* Shop Page Custom Styles */
+
+/* Premium Product Card */
+.product-card {
+    position: relative;
+    background: #FFFFFF;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    z-index: 10;
+}
+
+.product-card:hover .product-shadow {
+    opacity: 1;
+    transform: translateY(8px) scale(0.95);
+}
+
+/* Card shadow element */
+.product-shadow {
+    position: absolute;
+    bottom: -20px;
+    left: 10%;
+    right: 10%;
+    height: 40px;
+    background: radial-gradient(ellipse at center, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+    filter: blur(15px);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Image container and zoom effect */
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+
+/* Glass-morphism badge */
+.glass-badge {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* GNC Reward Pill - The Premium Look */
+.gnc-reward-pill {
+    position: relative;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    box-shadow:
+        0 0 0 1px rgba(245, 158, 11, 0.1),
+        0 4px 15px -3px rgba(245, 158, 11, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s ease;
+}
+
+.gnc-reward-pill::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, rgba(252, 211, 77, 0.5) 0%, rgba(245, 158, 11, 0.3) 100%);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.product-card:hover .gnc-reward-pill {
+    box-shadow:
+        0 0 0 1px rgba(245, 158, 11, 0.2),
+        0 8px 25px -5px rgba(245, 158, 11, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transform: translateY(-1px);
+}
+
+.product-card:hover .gnc-reward-pill::before {
+    opacity: 1;
+}
+
+/* Filter checkbox custom styling */
+.filter-checkbox {
+    position: relative;
+    padding-left: 32px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.filter-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.filter-checkmark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 20px;
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.filter-checkbox:hover .filter-checkmark {
+    border-color: #0EA5E9;
+}
+
+.filter-checkbox input:checked~.filter-checkmark {
+    background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+    border-color: #0EA5E9;
+}
+
+.filter-checkmark::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.filter-checkbox input:checked~.filter-checkmark::after {
+    display: block;
+}
+
+/* Load More Button */
+.load-more-btn {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    border: 2px solid #E2E8F0;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.load-more-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(135deg, #0EA5E9 0%, #14B8A6 100%);
+    transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 0;
+}
+
+.load-more-btn:hover::before {
+    width: 100%;
+}
+
+.load-more-btn:hover {
+    border-color: #0EA5E9;
+    color: white;
+}
+
+.load-more-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Sticky filter bar shadow */
+.filter-bar-shadow {
+    box-shadow: 0 4px 30px -5px rgba(0, 0, 0, 0.05);
+}
+
+/* Sort dropdown */
+.sort-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+}
+
+/* Quick view overlay */
+.quick-view-overlay {
+    background: rgba(0, 0, 0, 0);
+    transition: all 0.4s ease;
+}
+
+.product-card:hover .quick-view-overlay {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.quick-view-btn {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-card:hover .quick-view-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile filter drawer */
+.filter-drawer {
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.filter-drawer.open {
+    transform: translateX(0);
+}
+
+.filter-overlay {
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.filter-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Breadcrumb separator */
+.breadcrumb-sep {
+    color: #CBD5E1;
+}
+
+/* Active filter tag */
+.active-filter-tag {
+    background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    transition: all 0.3s ease;
+}
+
+.active-filter-tag:hover {
+    border-color: rgba(14, 165, 233, 0.4);
+    box-shadow: 0 2px 10px -3px rgba(14, 165, 233, 0.2);
+}
+
+/* Wishlist heart animation */
+.wishlist-btn svg {
+    transition: all 0.3s ease;
+}
+
+.wishlist-btn:hover svg {
+    transform: scale(1.15);
+    color: #F43F5E;
+}
+
+.wishlist-btn.active svg {
+    fill: #F43F5E;
+    color: #F43F5E;
+}
