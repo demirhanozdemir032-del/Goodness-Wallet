@@ -928,4 +928,38 @@ Trafik veya yuk arttikca:
 ---
 
 *Bu belge NextCMS v2 icin Goodness Cycle Dynamics projesinin teknik mimarisini tanimlar.*
-*Versiyon: 2.0 | Tarih: 1
+*Versiyon: 2.0 | Tarih: 15 Aralik 2025*
+
+---
+
+## Kurulum ve Calistirma (Docker)
+
+Bu projeyi baska bir bilgisayarda calistirmak icin asagidaki adimlari izleyebilirsiniz.
+
+### On Gereksinimler
+- Git
+- Docker ve Docker Compose
+
+### Kurulum Adimlari
+
+1.  **Projeyi Indirin:**
+    ```bash
+    git clone https://github.com/demirhanozdemir032-del/Goodness-Wallet.git
+    cd Goodness-Wallet
+    ```
+
+2.  **Docker ile Baslatin:**
+    ```bash
+    docker-compose up -d --build
+    ```
+
+3.  **Veritabanini Yukleyin:**
+    Veritabani yedegini (`database_dump.sql`) Docker konteynerine yuklemek icin:
+    ```bash
+    docker exec -i cntr-db mysql -u wordpress -pwordpress wordpress < database_dump.sql
+    ```
+    *(Not: `cntr-db` konteyner adi calismiyorsa `docker ps` komutu ile calisan veritabani konteynerinin adini (orn: `goodness-wallet-db-1`) bulun ve komutu guncelleyin.)*
+
+### Sorun Giderme
+- Eger veritabani baglantisi hatasi alirsaniz, `docker-compose.yml` dosyasindaki veritabani bilgilerini kontrol edin.
+- WordPress admin paneline `http://localhost:8000/wp-admin` adresinden erisebilirsiniz. User/Pass: `admin` / `password` (veya veritabanindaki mevcut sifre).
